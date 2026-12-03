@@ -75,9 +75,6 @@ oneletrajz:
   - cim: Aktivizmus
     cim_en: "Activism"
     tetelek:
-      - evek: "2025"
-        szoveg: Közgyűjteményi és Közművelődési Dolgozók Szakszervezete – Szépművészeti Múzeum, alapszervezeti titkár
-        szoveg_en: "Közgyűjteményi és Közművelődési Dolgozók Szakszervezete (trade union) – Museum of Fine Arts Budapest, branch secretary"
       - evek: 2018–2023
         szoveg: NEM! Nők Egymásért Mozgalom – társalapító, olvasókör-koordinátor
         szoveg_en: "NEM! Women for Each Other Movement – co-founder, reading group coordinator"
