@@ -45,7 +45,7 @@ oneletrajz:
       - evek: "2024"
         szoveg: Legjobb zene díja, 10. Alexandriai Nemzetközi Rövidfilmfesztivál (Görögország) – Konkol Máté *Ki mint veti ágyát* című filmjéhez, Bertók Mártonnal
         szoveg_en: "Best Music Award, 10th International Short Film Festival of Alexandria (Greece) – for Máté Konkol’s film *Reap What You Sow*, with Márton Bertók"
-      - evek: "2023"
+      - evek: 2022–2023
         szoveg: FES30 ösztöndíj, Friedrich-Ebert-Stiftung (FES)
         szoveg_en: "FES30 scholarship, Friedrich-Ebert-Stiftung (FES)"
       - evek: "2019"
