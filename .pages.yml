@@ -285,7 +285,7 @@ content:
         label: Típus
         type: select
         options:
-          values: [Tanulmány, Szakdolgozat, Kurátori munka, Kritika, Publicisztika, Fordítás]
+          values: [Kutatás, Cikk, Fordítás, "Előadás, beszélgetés"]
       - { name: hol, label: Hol jelent meg / hol hangzott el, type: string }
       - { name: hol_en, label: "Hol jelent meg / hol hangzott el – angolul", type: string }
       - { name: szerzok, label: "Szerző(k) a Google Scholarnak (Vezetéknév, Keresztnév)", type: string, list: true }

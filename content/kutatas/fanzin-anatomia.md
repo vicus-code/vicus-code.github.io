@@ -1,7 +1,7 @@
 ---
 title: "Fanzin-anatómia – zenei és politikai témájú magyar alternatív kiadványok az Artpool gyűjteményéből"
 date: 2025-05-14
-tipus: Kurátori munka
+tipus: Kutatás
 hol: "Artpool Művészetkutató Központ, Budapest, 2025. 05. 14. – 09. 19."
 szerzotarsak: Kotun Viktor, Kókai Zsófia, Schuller Gabriella
 szerzotarsak_en: "Viktor Kotun, Zsófia Kókai, Gabriella Schuller"

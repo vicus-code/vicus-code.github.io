@@ -1,7 +1,7 @@
 ---
 title: "A népzene kisajátítása a kortárs magyar könnyűzenében: a Gondozási Központ együttes első lemeze"
 date: 2023-12-07
-tipus: Szakdolgozat
+tipus: Kutatás
 hol: MA-diplomamunka, BME, Kommunikáció- és médiatudomány
 intezmeny: Budapesti Műszaki és Gazdaságtudományi Egyetem
 temavezeto: Barna Emília
