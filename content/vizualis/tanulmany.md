@@ -28,4 +28,6 @@ kepek:
     alt: "Ülő akt hátulról, lehajtott fejjel, halvány okker, szürke és zöld festés csorgásokkal, vonalrajzzal"
     alt_en: "Seated nude from behind, head bowed, pale ochre, grey and green paint with drips and line drawing"
 title_en: "Study"
+leiras: "Bárdits Éva tanulmányai, 2011–2014: aktok és egy portré, szénrajzok és festmények."
+leiras_en: "Studies by Éva Bárdits, 2011–2014: nudes and a portrait, charcoal drawings and paintings."
 ---

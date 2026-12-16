@@ -19,4 +19,6 @@ linkek:
     url: https://aires-altos.bandcamp.com/album/the-many-stages-of-grief
 formatum_en: "Digital"
 borito_alt_en: "Cover of The Many Stages of Grief"
+leiras: "The Many Stages of Grief: az Aires Altos hatszámos, digitális EP-je, 2013. április 16."
+leiras_en: "The Many Stages of Grief: six-track digital EP by Aires Altos, 16 April 2013."
 ---

@@ -54,4 +54,6 @@ projektek:
     leiras_en: "lo-fi dream pop, therapeutic melodrama"
     url: https://aires-altos.bandcamp.com/
 title_en: "Music"
+leiras: "Bárdits Éva kiadványai és koncertjei: szóló, Gondozási Központ, Holnaplányok, Trutat, Aires Altos."
+leiras_en: "Releases and concerts by Éva Bárdits: solo, Gondozási Központ, Holnaplányok, Trutat, Aires Altos."
 ---

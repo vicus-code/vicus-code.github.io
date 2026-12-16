@@ -108,4 +108,6 @@ kepek:
     alt: "Sérült, szkennelt filmkocka"
     alt_en: "Damaged, scanned film frame"
 title_en: "Photo"
+leiras: "Bárdits Éva fotói, 2014–2016: átfestett analóg képek, sérült, szkennelt filmkockák, túlexponált instant fotók."
+leiras_en: "Photographs by Éva Bárdits, 2014–2016: overpainted analogue photos, damaged scanned film frames, overexposed instant photos."
 ---

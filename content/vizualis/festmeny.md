@@ -45,4 +45,6 @@ kepek:
     alt: "Pathosformel, expresszív portré"
     alt_en: "Pathosformel, expressive portrait"
 title_en: "Painting"
+leiras: "Bárdits Éva festményei 2014-től, köztük a Man and his Buchla (2023) és a Pathosformel-sorozat (2014)."
+leiras_en: "Paintings by Éva Bárdits from 2014 onwards, including Man and his Buchla (2023) and the Pathosformel series (2014)."
 ---

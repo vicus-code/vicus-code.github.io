@@ -36,6 +36,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string, required: true }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
       - { name: date, label: Megjelenés dátuma, type: date, options: { format: yyyy-MM-dd } }
       - { name: csak_ev, label: Csak az évet mutassa, type: boolean }
       - { name: draft, label: Vázlat (élesben nem jelenik meg), type: boolean }
@@ -116,6 +118,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
       - { name: aliases, label: "Régi címek, amelyek ide irányítanak (ne töröld)", type: string, list: true }
       - name: agencia
         label: Ágencia Kollektíva
@@ -213,6 +217,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string, required: true }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
       - { name: date, label: Dátum (az év számít), type: date, options: { format: yyyy-MM-dd } }
       - { name: evek, label: "Évek, ha több évet fog át (pl. 2014–2016)", type: string }
       - { name: draft, label: Vázlat (élesben nem jelenik meg), type: boolean }
@@ -279,6 +285,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string, required: true }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
       - { name: date, label: Dátum, type: date, options: { format: yyyy-MM-dd } }
       - { name: draft, label: Vázlat (élesben nem jelenik meg), type: boolean }
       - name: tipus
@@ -313,6 +321,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
       - { name: tipusok, label: "A csoportok sorrendje a Szöveg oldalon", type: string, list: true, description: "Pontosan úgy írd, ahogy a szövegek Típus mezőjében szerepel (pl. Előadás, beszélgetés)." }
       - { name: erdeklodes, label: Kutatási területek, type: string, list: true }
 
@@ -363,6 +373,8 @@ content:
     fields:
       - { name: title, label: Cím, type: string }
       - { name: title_en, label: "Cím – angolul", type: string }
+      - { name: leiras, label: "Leírás a keresőknek (egy mondat, legfeljebb 155 karakter)", type: string }
+      - { name: leiras_en, label: "Leírás a keresőknek – angolul", type: string }
 
   - name: linkek
     label: Linkek – Social

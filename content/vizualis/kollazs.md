@@ -47,4 +47,6 @@ kepek:
     felirat_en: "*Hüvelygomba* no. 6, 2019, ink and watercolour"
 title_en: "Collage"
 kapcsolodo_en: "[*Paraszttá leendés*](/en/music/parasztta-leendes/) (Gondozási Központ, 2023); *Hüvelygomba* femzine, no. 6 (2019)"
+leiras: "Bárdits Éva kollázsai, 2019–2024, köztük a Paraszttá leendés című lemezhez kapcsolódó sorozat és egy kollázs a Hüvelygomba femzine 6. számából."
+leiras_en: "Collages by Éva Bárdits, 2019–2024, including a series related to the album Paraszttá leendés and a collage from issue 6 of the femzine Hüvelygomba."
 ---

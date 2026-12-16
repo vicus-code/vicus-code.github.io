@@ -131,4 +131,6 @@ kepek:
     alt: "Folyóparti tájvázlat: zöld part, világos víz"
     alt_en: "Riverside sketch: a green bank, pale water"
 title_en: "Sketch"
+leiras: "Bárdits Éva vázlatai, 2012–2025: vázlatfüzetek oldalai, tájvázlatok, akvarellek, rajzok."
+leiras_en: "Sketches by Éva Bárdits, 2012–2025: sketchbook pages, landscape sketches, watercolours, drawings."
 ---
