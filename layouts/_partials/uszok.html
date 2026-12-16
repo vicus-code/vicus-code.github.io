@@ -8,7 +8,7 @@
 <span class="rajz uszo banan" style="{{ printf "--w:%d;--h:%d;width:4rem" .Width .Height | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (.Process "webp q90").RelPermalink | safeCSS }}"></b></span>
 {{- end }}
 {{- /* pixeles állatok és alakok: név, egy kocka szélessége és magassága (képpont), kockák száma; a járásuk a main.js-ben */}}
-{{- range slice (slice "macska" 32 17 17) (slice "mokus" 24 17 15) (slice "vombat" 36 19 18) (slice "varju" 26 18 21) (slice "boszorkany" 26 28 10) (slice "juhasz" 24 22 15) (slice "cinke" 16 13 13) }}
+{{- range slice (slice "macska" 32 17 17) (slice "mokus" 24 17 15) (slice "vombat" 38 21 18) (slice "varju" 26 18 21) (slice "boszorkany" 26 28 10) (slice "juhasz" 24 22 15) (slice "cinke" 16 13 13) }}
 <span class="rajz uszo allat" data-faj="{{ index . 0 }}" style="{{ printf "--w:%d;--h:%d;--n:%d;width:%dpx" (index . 1) (index . 2) (index . 3) (mul (index . 1) (cond (eq (index . 0) "cinke") 3 4)) | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (resources.Get (printf "uszo/%s.png" (index . 0))).RelPermalink | safeCSS }}"></b></span>
 {{- end }}
 <svg class="szallo hang" viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v3h-1v-1h-2v5h-1v1h-2v-3h2z"/></svg><i class="szallo szikra" aria-hidden="true"></i><b class="szallo orditas" aria-hidden="true"><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i></b>
