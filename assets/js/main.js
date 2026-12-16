@@ -302,7 +302,7 @@ document.addEventListener('click', function (e) {
   // a varjú fékezve leszáll, lépked, csipeget, leveleket forgat, meghajolva károg, a csőrét törli, rád néz, szemüvegben olvas, aztán elrepül;
   // a széncinege hullámozva repül, leszáll egy kézzel írt szó tetejére, énekel, fejjel lefelé lóg róla, lent szökdel, magot tör, néha ordít egyet (görgetéskor a szóról felröppen);
   // a boszorkány hullámozva átrepül, szikrákat húz, néha megáll és rád mosolyog, vagy a seprűn állva táncol; a juhász besétál, leül a sarokba, furulyázik, néha iszogat is, aztán kimegy, amerről jött.
-  // Egyszerre egy van úton; elkapva megpördülnek, és páratlan számú kattintásra ott maradnak, párosra továbbmennek.
+  // Egyszerre egy van úton; kattintásra szaltóznak, dupla kattintásra a képernyőn maradnak és ott kóborolnak, újabb duplára hazamennek.
   function allat(nev) {
     var n = -1; if (nev) allatok.forEach(function (a, k) { if (a.dataset.faj === nev) n = k; });
     if (n < 0) {
@@ -369,6 +369,32 @@ document.addEventListener('click', function (e) {
       var fel = magasra > mag, k = Math.abs(magasra - mag); all(320, [17]); if (fel) all(kozott(450, 900), [17, 18], 85);
       var u = megy(hova, kozott(380, 450), fel ? [19, 19, 20] : [19, 20, 20], 1, 1, magasra); u.v = u.d / 3 + 1; u.h = fel ? Math.max(30, k * 0.4) : 24; all(150, [17]);
     }
+    // Maradó mód (dupla kattintás után): az alak addig kóborol a képernyőn, amíg újabb dupla kattintás útnak nem indítja; a szélekről visszapattan.
+    // otthon: miket csinál ilyenkor; fold: hogyan ér földet, ha a levegőben kapták el; haza(merre): hogyan megy ki
+    var marad = false, irany = 1, otthon = [], fold = null, haza = null, elozoTett = null;
+    function merre() { var t = sz - w; return (irany = hely < t * 0.3 ? 1 : hely > t * 0.7 ? -1 : Math.random() < 0.65 ? irany : -irany); }
+    function kint(d) { return d > 0 ? sz + 10 : -w - 10; }
+    // vízszintesen megy ekkora utat, a képernyő szélén megfordul
+    function setal(tav, seb, kockak, valt, disz) {
+      for (var q = 0; tav > 4 && q < 16; q++) {
+        if (irany > 0 ? hely >= sz - w - 1 : hely <= 1) irany = -irany;
+        var s = Math.min(tav, irany > 0 ? sz - w - hely : hely), r = megy(hely + irany * s, seb, kockak, valt, 0, mag);
+        if (disz) disz(r, s); tav -= s;
+      }
+    }
+    // átlósan megy, mind a négy szélről visszapattanva; legalább o.min utat tesz meg, aztán lefelé veszi az irányt (o.lebeg: a levegőben marad)
+    function pattog(o) {
+      var fx = sz - w, fy = innerHeight - ma - 8 - (o.lebeg ? 24 : 0), al = o.lebeg ? fy * 0.15 : 0, a = kozott(o.szog[0], o.szog[1]) / 57.3, ut = 0;
+      var vx = Math.cos(a) * merre(), vy = Math.sin(a) * (mag > fy * kozott(0.3, 0.8) ? -1 : 1);
+      for (var q = 0; q < 40; q++) {
+        if (ut >= o.min) { if (o.lebeg || mag <= 0) break; vy = -Math.abs(vy); }
+        var tx = Math.max(0, ((vx > 0 ? fx : 0) - hely) / vx), ty = Math.max(0, ((vy > 0 ? fy : al) - mag) / vy), t = Math.min(tx, ty), vege = o.lebeg && o.min - ut < t;
+        if (vege) t = o.min - ut;
+        if (t > 2) { var m0 = mag, r = megy(hely + vx * t, o.seb, o.k, o.v, 0, Math.max(0, mag + vy * t)); if (o.disz) o.disz(r, t, ut, (mag - m0) / (Math.abs(vx) * t)); }
+        ut += Math.max(t, 0.5); if (vege) break;
+        irany = vx > 0 ? 1 : -1; if (tx <= ty) { vx = -vx; irany = -irany; } if (ty <= tx) vy = -vy;
+      }
+    }
     if (faj === 'mokus') {
       // kockák: 0 összehúzódik, 1 elrugaszkodik, 2 kinyúlik, 3 mellső lábra érkezik, 4 ül, 5–6 farkcsapás, 7 felágaskodik, 8–9 rágcsál, 10–11 ás, 12–14 propeller
       var repul = nev || Math.random() < 0.6, P = [12, 13, 14, 13], lepes = Math.min(66, sz * 0.14);
@@ -385,6 +411,10 @@ document.addEventListener('click', function (e) {
         // elás valamit: kapar, megpaskolja a földet, körülnéz, nem látta-e valaki
         all(kozott(900, 1300), [10, 11], 70).rog = true; all(220, [10]); all(660, [11, 10], 165); all(140, [4]); all(420, [4]).f = -1; all(280, [5, 6], 70);
       }];
+      var propeller = function (min) { pattog({ szog: [25, 60], seb: 210, k: P, v: 45, min: min }); all(110, [0]); all(300, [4]); };
+      otthon = tettek.concat([1, 1, 1].map(function () { return function () { merre(); setal(Math.ceil(kozott(1, 8)) * lepes, 310, [0], 100, function (r, s) { r.sz = Math.max(1, Math.round(s / lepes)); r.ug = 13; }); }; }), function () { all(450, [4, 4, 14], 150); all(350, P, 45); propeller(kozott(0.6, 1.6) * sz); });
+      fold = function () { if (mag > 50) propeller(0); else megy(hely, 260, [2], 100); };
+      haza = function (d) { var cel = kint(d); megy(cel, 310, [0], 100, Math.max(1, Math.round(Math.abs(cel - hely) / lepes))).ug = 13; };
       kever(tettek);
       while (hely < sz) {
         if (repul && hely > sz * 0.12 && hely < sz * 0.6) {
@@ -400,17 +430,28 @@ document.addEventListener('click', function (e) {
     } else if (faj === 'boszorkany') {
       var tancol = nev || Math.random() < 0.5;
       mag = innerHeight * kozott(0.35, 0.75);
+      var mosolyog = function () { var r = all(kozott(2600, 3800), [2, 2, 2, 2, 3, 3, 2, 2, 3], 200); r.hu = 16; r.all = true; };
+      var tancos = function () { var r = all(kozott(6200, 8500), [4, 5, 4, 5, 6, 7, 6, 7, 8, 4, 8, 5, 9, 5, 9, 5, 4, 8, 4, 8, 6, 6], 210); r.hu = 16; r.all = r.zene = true; };
+      var kering = function () { pattog({ lebeg: true, szog: [10, 40], seb: 200, k: [0, 1], v: 110, min: kozott(0.5, 1.6) * sz, disz: function (r) { r.hu = 16; } }); };
+      otthon = [kering, function () { kering(); }, function () { kering(); mosolyog(); }, tancos, mosolyog];
+      haza = function (d) { megy(kint(d), 200, [0, 1], 110, 0, innerHeight * kozott(0.3, 0.8)).hu = 16; };
       for (var z = 1; z <= 4; z++) { megy(z === 4 ? sz + 10 : sz * z / 4, 200, [0, 1], 110, 0, innerHeight * kozott(0.3, 0.8)); sor[sor.length - 1].hu = 16;
         // félúton néha megáll a levegőben, a nézőre néz és mosolyog
-        if (z === (tancol ? 1 : 2) && (nev || !tancol && Math.random() < 0.7)) { all(kozott(2600, 3800), [2, 2, 2, 2, 3, 3, 2, 2, 3], 200); sor[sor.length - 1].hu = 16; sor[sor.length - 1].all = true; }
+        if (z === (tancol ? 1 : 2) && (nev || !tancol && Math.random() < 0.7)) mosolyog();
         // vagy föláll a seprűnyélre, és táncol egyet (4–9: karok, csípő, lábrúgás, pördülés)
-        if (z === 2 && tancol) { var tanc = all(kozott(6200, 8500), [4, 5, 4, 5, 6, 7, 6, 7, 8, 4, 8, 5, 9, 5, 9, 5, 4, 8, 4, 8, 6, 6], 210); tanc.hu = 16; tanc.all = tanc.zene = true; } }
+        if (z === 2 && tancol) tancos(); }
     } else if (faj === 'juhasz') {
       megy(kozott(14, 40), 38, [0, 1, 2, 3], 190); all(500, [1]); all(350, [4]);
       function furulya(a, b) { all(kozott(a, b), [5, 6, 5, 5, 6, 6], 260).zene = true; }
+      otthon = [0, 1].map(function () { return function () { merre(); setal(kozott(60, 320), 38, J, 190); }; }).concat(function () {
+        all(500, [1]); all(350, [4]); furulya(4000, 9000);
+        if (Math.random() < 0.4) { korty(); all(800, [9, 10, 9, 9], 130); all(500, [4]); all(400, [12]).bil = 5; merre(); setal(kozott(80, 240), 30, [11, 12, 13, 14], 230, function (r) { r.bil = 5; }); } else { all(400, [4]); all(400, [1]); }
+      });
+      haza = function (d) { all(300, [1]); megy(kint(d), 46, J, 157); };
+      // az üveg: 7 fogja, 8 iszik, 9 elégedett, 10 csuklik; 11–14 dülöngélve, kipirulva megy
+      var korty = function () { all(500, [7]); all(kozott(1100, 1700), [8]); all(kozott(500, 900), [9]); };
       if (nev || Math.random() < 0.55) {
-        // előkerül egy üveg: 7 fogja, 8 iszik, 9 elégedett, 10 csuklik; közben még furulyázik, aztán dülöngélve, kipirulva megy haza (11–14)
-        var korty = function () { all(500, [7]); all(kozott(1100, 1700), [8]); all(kozott(500, 900), [9]); };
+        // közben még furulyázik
         furulya(5000, 8000); korty(); korty(); all(800, [9, 10, 9, 9], 130); furulya(4000, 7000); korty(); all(1500, [9, 9, 9, 10, 9, 9, 10, 9], 130);
         all(500, [4]); all(700, [12]).bil = 5; var itt = hely;
         megy(itt - w * 0.35, 30, [11, 12, 13, 14], 230).bil = 5; var bot = megy(itt - w * 0.15, 46, [11, 12, 13, 14], 150); bot.bil = 7; bot.f = -1; all(650, [12]).bil = 4;
@@ -419,6 +460,7 @@ document.addEventListener('click', function (e) {
     } else if (faj === 'cinke') {
       // kockák: 0 ül, 1 rád néz, 2 énekel, 3 csipeget, 4–5 szárnycsapás, 6 csukott szárnnyal siklik, 7–8 a lábával lefogott magot kalapálja, 9–10 fejjel lefelé lóg, 11 szárnyrántás, 12 ordít
       function szarny(hova, seb, magasra) { var r = megy(hova, seb, [4, 5, 4, 5, 4, 5, 6, 6, 6], 55, 0, magasra); r.hull = 10; return r; }
+      var repked = function (min) { pattog({ szog: [15, 52], seb: 290, k: [4, 5, 4, 5, 4, 5, 6, 6, 6], v: 55, min: min, disz: function (r) { r.hull = 10; } }); all(90, [11]); all(120, [0]); };
       mag = innerHeight * kozott(0.45, 0.85);
       if (ag) {
         szarny((balra ? sz - ag.x : ag.x) - w * 0.57, 290, innerHeight - 6 - ag.y);
@@ -432,39 +474,59 @@ document.addEventListener('click', function (e) {
       }
       szarny(Math.min(sz * (sz < 600 ? 0.3 : 0.8), hely + kozott(0.1, 0.25) * sz), 270, 0);
       all(90, [11]); all(120, [0]); all(80, [11]);
-      function szokdel(n) { while (n--) { megy(hely + kozott(10, 17), 110, [0], 200, 1).h = 7; all(kozott(40, 130), [0]); } }
-      kever([function () { for (var q = 0; q < 2; q++) { all(kozott(300, 600), [3, 3, 0], 100); all(kozott(90, 260), [0]).f = Math.random() < 0.5 ? -1 : 1; } },
+      function szokdel(n) { while (n-- > 0) { if (marad) setal(kozott(10, 17), 110, [0], 200, function (r) { r.sz = 1; r.h = 7; }); else megy(hely + kozott(10, 17), 110, [0], 200, 1).h = 7; all(kozott(40, 130), [0]); } }
+      var ct = [function () { for (var q = 0; q < 2; q++) { all(kozott(300, 600), [3, 3, 0], 100); all(kozott(90, 260), [0]).f = Math.random() < 0.5 ? -1 : 1; } },
         function () { for (var q = Math.round(kozott(2, 4)); q > 0; q--) { all(kozott(330, 620), [7, 8], 75); all(kozott(160, 380), [7]); } all(200, [0]); }, // lefogja a magot, és sorozatban kalapálja
         function () { all(kozott(160, 300), [0]).f = -1; all(kozott(160, 300), [0]); all(80, [11]); all(kozott(400, 700), [1]); }
-      ].concat(nev || Math.random() < 0.45 ? function () { all(700, [1]); var o = all(2600, [12]); o.ordit = o.raz = 1; all(900, [1]); all(80, [11]); } : [])).forEach(function (t) { if (hely > sz - w * 2.5) return; szokdel(Math.round(kozott(1, 3))); t(); });
+      ], uvolt = function () { all(700, [1]); var o = all(2600, [12]); o.ordit = o.raz = 1; all(900, [1]); all(80, [11]); };
+      otthon = ct.concat(uvolt, function () { merre(); szokdel(Math.round(kozott(3, 8))); }, function () { repked(kozott(0.4, 1.8) * sz); }, function () { repked(kozott(0.4, 1.8) * sz); }, function () { all(kozott(1500, 2600), [2, 2, 0, 2, 2, 0, 0, 0], 105).zene = true; });
+      fold = function () { repked(0); };
+      haza = function (d) { all(80, [11]); szarny(kint(d), 330, innerHeight * kozott(0.4, 0.9)); };
+      kever(ct.concat(nev || Math.random() < 0.45 ? uvolt : [])).forEach(function (t) { if (hely > sz - w * 2.5) return; szokdel(Math.round(kozott(1, 3))); t(); });
       if (hely < sz - w * 2.5) szokdel(2);
       all(kozott(500, 900), [1]); all(120, [0]); szarny(sz + w, 330, innerHeight * kozott(0.4, 0.9));
     } else if (faj === 'varju') {
       // kockák: 0 áll, 1–4 lépked, 5 csipeget, 6 levelet forgat, 7–8 károg, 9 szárnyrántás, 10–11 repül, 12 fékez, 13–15 rád néz, pislog, félrebillenti a fejét, 16 a csőrét törli, 17–20 szemüvegben olvas
       var le = kozott(0.12, 0.45) * sz;
       mag = innerHeight * kozott(0.45, 0.8);
-      function seta(n) { megy(hely + n * 22, 50, [1, 2, 3, 4], 110); } // a varjú lépked; csak óvatosan vagy sietve szökken
+      function seta(n) { if (marad) setal(n * 22, 50, [1, 2, 3, 4], 110); else megy(hely + n * 22, 50, [1, 2, 3, 4], 110); } // a varjú lépked; csak óvatosan vagy sietve szökken
+      function szokell(tav, n, h) { var d = function (r) { r.sz = n; r.h = h; }; if (marad) setal(tav, 95, [0], 200, d); else d(megy(hely + tav, 95, [0], 200)); }
       function rant() { all(110, [9]); all(130, [0]); all(90, [9]); }
       megy(le - 35, 270, [10, 11], 120, 0, 34); megy(le, 130, [12], 100, 0, 0); all(160, [0]); rant(); all(kozott(400, 800), [0]);
-      kever([function () {
+      var kt = [function () {
         all(350, [0]); all(320, [0]).sz = 1; sor[sor.length - 1].h = 26; // felugrik, szembefordul, és belenéz a néző szemébe
         all(kozott(1100, 1700), [13]); all(160, [14]); all(kozott(900, 1500), [15]); all(140, [14]); all(500, [13]);
       }, function () { seta(2); for (var q = 0; q < 3; q++) { all(kozott(240, 420), [5, 5, 0], 120); all(kozott(150, 500), [0]); } },
       function () { seta(1); for (var q = 0; q < 2; q++) { all(240, [5]); all(420, [6]); all(180, [5]); } all(400, [0]); all(300, [0]).f = -1; },
       function () { all(300, [0]); for (var q = Math.round(kozott(2, 4)); q > 0; q--) { all(190, [8]); all(330, [7]); all(130, [8]); } all(350, [0]); }, // károg: minden kiáltásnál meghajol, a farka legyez
       function () { all(780, [16, 5, 16, 16], 130); all(300, [0]); rant(); },
-      function () { megy(hely + 34, 95, [0], 200, 2).h = 8; rant(); all(kozott(500, 900), [0]).f = -1; all(200, [0]); megy(hely + 20, 95, [0], 200, 1).h = 9; },
+      function () { szokell(34, 2, 8); rant(); all(kozott(500, 900), [0]).f = -1; all(200, [0]); szokell(20, 1, 9); },
       function () {
         // a szárnya alól szemüveget és könyvet vesz elő, és olvas: 17 balra, 18 jobbra néz, 19 lapoz, 20 fölpillant
         all(750, [16, 5, 16], 190); all(700, [20]);
         for (var q = Math.round(kozott(3, 5)); q > 0; q--) { all(kozott(1500, 2600), [17, 18], 480); all(280, [19]); } all(900, [20]); all(1000, [17, 18], 480); all(500, [20]); all(260, [13]);
       }
-      ]).slice(0, nev ? 7 : Math.round(kozott(3, 5))).forEach(function (t) { if (hely > sz - w * 1.4) return; t(); seta(Math.round(sz < 600 ? 1 : kozott(1, 4))); all(kozott(200, 700), [0]); });
+      ], koroz = function (min) { all(90, [9]); pattog({ szog: [15, 42], seb: 300, k: [10, 11], v: 120, min: min }); all(130, [12]); all(160, [0]); rant(); };
+      otthon = kt.concat(function () { merre(); seta(Math.round(kozott(2, 8))); }, function () { koroz(kozott(0.5, 1.8) * sz); }, function () { koroz(kozott(0.5, 1.8) * sz); });
+      fold = function () { koroz(0); };
+      haza = function (d) { all(160, [5]); all(90, [9]); megy(kint(d), 300, [10, 11], 110, 0, innerHeight * kozott(0.4, 0.8)); };
+      kever(kt.slice()).slice(0, nev ? 7 : Math.round(kozott(3, 5))).forEach(function (t) { if (hely > sz - w * 1.4) return; t(); seta(Math.round(sz < 600 ? 1 : kozott(1, 4))); all(kozott(200, 700), [0]); });
       all(160, [5]); all(90, [9]); megy(Math.max(sz + w, hely + 200), 300, [10, 11], 110, 0, innerHeight * kozott(0.4, 0.8));
     } else if (faj === 'macska') {
       // kockák: 0–3 jár, 4 ül, 5–6 mosakszik, 7–8 dagaszt, 9 cipó, 10 alszik, 11 fél szemmel kinéz, 12 fülrándítás, 13 farkcsapás, 14 fölemeli a fejét, 17–18 lelapul és riszál, 19 felugrik, 20 leugrik
       megy(kozott(0.15, 0.4) * (sz - w), 75, J, 80); all(kozott(400, 900), [4]);
       function mosdik() { for (var q = 0; q < 2; q++) { all(kozott(800, 1300), [5, 6], 210); all(kozott(250, 600), [4]); } }
+      var stal = function () { merre(); setal(kozott(50, 240), 75, J, 80); }, folfele = function () {
+        if (mag > 0.45 * innerHeight) { lefele(); return; }
+        for (var q = Math.round(kozott(0.6, 2.4)); q > 0; q--) { var d = merre(); ugrik(keretben(hely + d * kozott(60, 130)), Math.min(mag + kozott(0.12, 0.22) * innerHeight, innerHeight - ma - 60)); setal(kozott(14, 60), 75, J, 80); all(kozott(400, 1000), [4]); }
+      }, lefele = function () { if (!mag) { stal(); return; } ugrik(keretben(hely + merre() * kozott(50, 120)), mag < 0.3 * innerHeight ? 0 : mag * 0.45); all(300, [1]); };
+      // rohangál, és a képernyő széléről visszafordul; vagy szundít egyet, és közben néha kenyérré sül
+      otthon = [stal, folfele, function () { folfele(); }, lefele, mosdik, function () { all(250, [17, 18], 85); merre(); setal(kozott(0.7, 1.7) * sz, 260, [19, 20], 130, function (r, s) { r.sz = Math.max(1, Math.round(s / 68)); r.h = 7; }); all(500, [4]); }, function () {
+        all(kozott(1500, 2600), [7, 8], 340); all(300, [1]); all(700, [9]); all(kozott(4000, 7000), [10, 10, 10, 10, 12, 10, 10, 10, 13, 10, 10], 300);
+        if (Math.random() < 0.5) { all(2400, [21, 22, 23, 24, 25], 480); all(1000, [15]); all(420, [26]); all(kozott(4000, 8000), [16]); all(300, [26]); all(600, [15]); all(1600, [25, 24, 23, 22, 21], 320); }
+        all(500, [10]); all(900, [14]); all(300, [1]);
+      }];
+      haza = function (d) { if (mag) ugrik(keretben(hely + d * kozott(50, 110)), 0); megy(kint(d), 75, J, 80); };
       if (nev || Math.random() < 0.4) mosdik();
       if (nev || Math.random() < 0.75) {
         // láthatatlan polcokon ugrál egyre följebb
@@ -483,11 +545,11 @@ document.addEventListener('click', function (e) {
     } else {
       // vombat. Kockák: 0–3 cammog, 4 gömb, 5–6 legel, 7–9 a farát dörgöli egy karóhoz, 10–11 ülve vakarózik, 12–13 vágtázik, 14 előbújik a karó, 15–17 szemből: néz, pislog, rágcsál, 18–19 hátulról a farát rázza, 20–21 hanyatt hempereg
       function szembe(ragcsal) { all(250, [1]); all(kozott(900, 1500), [15]); all(150, [16]); if (ragcsal) all(kozott(1200, 2000), [17, 15], 190); all(kozott(600, 1100), [15]); all(150, [16]); all(350, [15]); all(250, [1]); }
-      function cammog(tav) { megy(hely + tav, kozott(30, 39), [0, 1, 2, 3], 190).bil = 1; }
+      function cammog(tav) { var d = function (r) { r.bil = 1; }; if (marad) setal(tav, kozott(30, 39), J, 190, d); else d(megy(hely + tav, kozott(30, 39), J, 190)); }
       function vagta(hova, magasra) { var r, d, m0 = mag, h0 = hely; r = megy(hova, 290, [12, 13], 105, 1, magasra || 0); d = Math.hypot(hova - h0, mag - m0); r.sz = Math.max(2, Math.round(d / 58)); r.h = 6; r.lejt = Math.max(-38, Math.min(38, Math.atan2(mag - m0, Math.abs(hova - h0)) * 57.3)); return r; }
-      function bukfenc() { var r = megy(Math.min(hely + 92, sz - w), 190, [13, 4, 4, 4, 4, 13], 100, 1); r.v = r.d / 6 + 1; r.h = 16; r.buk = 1; } // futtában átfordul a vállán
+      function bukfenc(d) { var r = megy(Math.max(0, Math.min(hely + 92 * (d || 1), sz - w)), 190, [13, 4, 4, 4, 4, 13], 100, 1); r.v = r.d / 6 + 1; r.h = 16; r.buk = 1; } // futtában átfordul a vállán
       cammog(kozott(0.1, 0.22) * sz + w);
-      kever([function () {
+      var vt = [function () {
         // megáll, hátratolat, és hosszan vakarja a farát; közben egy kicsit elmereng
         all(500, [1]); all(170, [14]); all(kozott(1800, 2600), [7, 8, 9, 8], 125).raz = 1; all(650, [7]); all(kozott(1300, 2100), [8, 9], 105).raz = 1; all(800, [7]); all(170, [14]);
       }, function () { all(kozott(1500, 2400), [5, 6, 5, 5], 230); cammog(22); all(kozott(900, 1600), [5, 6], 240); szembe(true); },
@@ -509,10 +571,17 @@ document.addEventListener('click', function (e) {
         all(250, [1]); all(130, [4]); all(kozott(2400, 3600), [20, 21], 210).bil = 4; all(130, [4]); all(220, [1]); var por = all(600, [1, 0], 55); por.raz = por.rog = 1; all(500, [1]);
       },
       function () { gurul = true; megy(Math.max(hely + 40, Math.min(hely + kozott(0.2, 0.32) * sz, sz - w)), 210, [4], 1000, 3); gurul = false; all(900, [1]); }
-      ], nev || Math.random() < 0.5).slice(0, nev ? 8 : Math.round(kozott(2, 3.4))).forEach(function (t, q) { if (hely > sz - w) return; t(); cammog(kozott(20, sz < 600 ? 50 : 110)); if (!q && hely < sz - w) { szembe(); cammog(kozott(20, 60)); } });
+      ], gurulas = function (min) { all(120, [4]); pattog({ szog: [25, 58], seb: 310, k: [4], v: 1000, min: min, disz: function (r, t, ut) { r.g = true; r.f0 = ut / 30 * 57.3; } }); all(180, [4]); all(600, [1]); };
+      // otthon: gurul és vágtázik átlósan, a szélekről visszapattanva; közben minden más is, amit útközben szokott
+      otthon = [0, 1].map(function () { return function () { all(200, [1]); gurulas(kozott(0.8, 2.4) * sz); }; }).concat(vt[0], vt[1], vt[2], vt[5], vt[6], function () { szembe(true); }, function () { merre(); cammog(kozott(40, 200)); }, function () {
+        all(250, [1]); all(300, [13]); pattog({ szog: [18, 38], seb: 290, k: [12, 13], v: 105, min: kozott(0.7, 1.8) * sz, disz: function (r, t, ut, mer) { r.sz = Math.max(1, Math.round(t / 58)); r.h = 6; r.lejt = Math.atan(mer) * 57.3; } }); all(900, [1]);
+      }, function () { all(250, [1]); var d = merre(); vagta(keretben(hely + d * kozott(0.08, 0.2) * sz)); bukfenc(d); if (Math.random() < 0.6) bukfenc(merre()); all(700, [1]); });
+      fold = function () { gurulas(0); };
+      haza = function (d) { all(300, [1]); vagta(kint(d)); };
+      kever(vt.slice(), nev || Math.random() < 0.5).slice(0, nev ? 8 : Math.round(kozott(2, 3.4))).forEach(function (t, q) { if (hely > sz - w) return; t(); cammog(kozott(20, sz < 600 ? 50 : 110)); if (!q && hely < sz - w) { szembe(); cammog(kozott(20, 60)); } });
       cammog(Math.max(60, sz + 10 - hely));
     }
-    var i = 0, ido = 0, elozo = 0, por = 0, nez = 1, gorg = scrollY, hol = [0, 0];
+    var i = 0, ido = 0, elozo = 0, nez = 1, gorg = scrollY, hol = [0, 0];
     // szálló hangjegyek és szikrák: mindegyiknek kora, helye és útja van
     var szallok = [], kovi = 0;
     function szall(mi, hx, hy, vx, vy, elet, esik) {
@@ -542,7 +611,11 @@ document.addEventListener('click', function (e) {
     el.addEventListener('click', nemzar);
     // a lefeküdt macska: nem kell hozzá képkockánkénti rajzolás; a lap aljához rögzítve marad, amíg el nem lapoznak, és kattintásra épp csak megrezdül
     var alszik = false, mozdul = 0, sorra = 0, kenyer = false;
-    function kocka0(k) { kep.style.backgroundPosition = k * 100 / (db - 1) + '% 0'; }
+    function kocka0(k) { kep.style.backgroundPosition = k * 100 / (db - 1) + '% 0'; if (feny) feny.style.backgroundPosition = kep.style.backgroundPosition; }
+    // a maradók fénye: az első kattintáskor kerül az állat mögé (addig a képe sem töltődik le), és minden mozdulatát követi
+    var feny = null;
+    function fenyt() { if (feny) return; feny = document.createElement('span'); feny.className = 'feny'; feny.style.backgroundPosition = kep.style.backgroundPosition; el.insertBefore(feny, kep); feny.getBoundingClientRect(); }
+    function mozdit(t, mod) { return !kep.animate ? [] : [kep, feny].filter(Boolean).map(function (a) { return a.animate(t, mod); }); }
     function cipo() {
       var b = el.getBoundingClientRect(); alszik = true; kocka0(10);
       el.style.transform = 'scaleX(' + (balra ? -nez : nez) + ')'; el.style.top = 'auto'; el.style.bottom = 4 + hol[1] + 'px'; el.style.left = 100 * b.left / sz + '%'; el.style.willChange = 'auto';
@@ -568,51 +641,57 @@ document.addEventListener('click', function (e) {
       if (kenyer && !mozdul) { kenyer = false; lejatsz([26, 300, 15, 600, 25, 320, 24, 320, 23, 320, 22, 320, 21, 320], 10); }
       setTimeout(kenyerre, kozott(22000, 45000));
     }
-    // Elkapás: páratlan számú kattintásra ott marad, ahol elkapták (akár a levegőben is), párosra folytatja az útját, és kimegy.
-    // Aki ott maradt, csak a helyén mocorog; közben jöhet a következő, így lassan benépesül a képernyő.
-    var kattok = 0, marad = false, kimegy = false, pihenes = 0;
-    function ism(t, n) { for (var r = []; n > 0; n--) r = r.concat(t); return r; }
-    var PIHEN = {
-      macska: [4, ism([5, 210, 6, 210], 4), ism([5, 210, 6, 210], 2)],
-      mokus: [4, ism([5, 70, 6, 70], 3), ism([8, 75, 9, 75], 6), [7, 900]],
-      vombat: [15, [16, 150], ism([17, 190, 15, 190], 4), ism([18, 140, 19, 140], 5)],
-      varju: [13, [14, 160], [15, 1200, 14, 140], ism([17, 600, 18, 600], 3).concat([19, 280, 17, 700, 20, 600])],
-      boszorkany: [2, [3, 220], [3, 160, 2, 160, 3, 160]],
-      juhasz: [4, ism([5, 260, 6, 260], 8), [7, 500, 8, 1300, 9, 900]],
-      cinke: [1, [0, 600], ism([2, 105, 0, 105], 4), ism([7, 75, 8, 75], 4)]
-    };
-    function mocorog() { pihenes = setTimeout(function () { if (!marad) return; if (!mozdul && !document.hidden) lejatsz(PIHEN[faj][1 + Math.floor(Math.random() * (PIHEN[faj].length - 1))].slice(), PIHEN[faj][0]); mocorog(); }, kozott(3500, 11000)); }
+    // Egy kattintás: szaltó. Gyors dupla kattintás: kapcsoló a maradó mód és az útra kelés között.
+    // Aki marad, halvány szivárványfényt kap (.marad), és a képernyőn kóborol; közben jöhet a következő, így lassan benépesül.
+    var DUPLA = 400, GUGGOL = 260; // ezredmásodperc: ennyin belül dupla a kattintás, és ennyit guggol a szaltó előtt (addig kiderül, jön-e a második)
+    var elozoKatt = 0, keszul = 0, guggol = [], szaltoban = false, kapcsol = false;
+    function szalto() {
+      keszul = 0; szaltoban = true; folall();
+      for (var t = [], q = 0; q <= 24; q++) t.push({ transform: 'translateY(' + -60 * Math.sin(Math.PI * q / 24) + 'px) rotate(' + 360 * (1 - Math.pow(1 - q / 24, 2)) + 'deg)' });
+      function leer() { szaltoban = false; if (kapcsol) { kapcsol = false; valt(); } else if (alszik) rezdul(); }
+      var m = mozdit(t, PORGES); if (m.length) m[0].onfinish = leer; else leer();
+    }
+    function folall() { guggol.forEach(function (a) { a.cancel(); }); guggol = []; }
+    function valt() { if (marad) tovabbmegy(); else ottmarad(); }
+    function ujra() { sor = []; i = 0; ido = 0; hely = hol[0]; mag = hol[1]; }
+    var NEZ = { macska: 4, mokus: 4, vombat: 15, varju: 13, boszorkany: 2, juhasz: 4, cinke: 1 }, LEPES = { mokus: [1, 2], varju: [1, 2, 3, 4], cinke: [4, 5], boszorkany: [0, 1] };
     function ottmarad() {
-      marad = true; if (ord) { ord.remove(); ord = null; } szallok.forEach(function (a) { a.el.remove(); }); szallok = [];
-      var bx = balra ? sz - w - hol[0] : hol[0], s = el.style;
-      el.classList.add('marad'); kocka0(PIHEN[faj][0]); s.willChange = 'auto'; s.transform = 'scaleX(' + (balra ? -nez : nez) + ')'; s.top = 'auto'; s.left = bx + 'px'; s.bottom = 4 + hol[1] + 'px';
-      el.getBoundingClientRect(); s.transition = 'left .25s ease-out, bottom .25s ease-out'; // ha félig kint volt, beljebb csúszik
-      s.left = 100 * keretben(bx) / sz + '%'; s.bottom = hol[1] < 40 ? 4 + hol[1] + 'px' : 100 * Math.min(innerHeight - ma - 8, 4 + hol[1]) / innerHeight + '%';
-      mocorog(); megallt();
+      marad = true; fenyt(); el.classList.add('marad'); ujra(); irany = nez;
+      if (alszik) {
+        // az alvó macskát fölébreszti
+        alszik = false; clearTimeout(mozdul); mozdul = 0; ['left', 'top', 'bottom', 'willChange'].forEach(function (t) { el.style[t] = ''; });
+        if (kenyer) { kenyer = false; all(90, [26]); all(150, [15]); all(180, [24, 22], 90); } all(900, [14]); all(250, [1]); elozo = 0; requestAnimationFrame(lep);
+      } else { all(700, [NEZ[faj]]); if (mag > 2 && fold) fold(); megallt(); }
+    }
+    // a következő teendő maradó módban; ha közben átméretezték az ablakot, beljebb jön
+    function kerul() {
+      var u = document.documentElement.clientWidth, t; sor = []; i = 0;
+      if (u !== sz) { if (balra) hely += u - sz; sz = u; }
+      if (hely < 0 || hely > sz - w) megy(keretben(hely), 160, LEPES[faj] || J, 110, 0, mag);
+      do { t = otthon[Math.floor(Math.random() * otthon.length)]; } while (t === elozoTett);
+      elozoTett = t; t(); all(kozott(300, 1700), [NEZ[faj]]);
     }
     function tovabbmegy() {
-      marad = alszik = kenyer = false; clearTimeout(pihenes); clearTimeout(mozdul); mozdul = 0; el.classList.remove('marad');
-      ['left', 'top', 'bottom', 'transition', 'willChange'].forEach(function (t) { el.style[t] = ''; });
-      if (faj === 'macska') hazamegy();
-      elozo = 0; por = 0.0001; elindult(); requestAnimationFrame(lep);
+      marad = false; el.classList.remove('marad'); ujra(); elindult();
+      if (mag > 2 && fold) fold(); haza(hely > (sz - w) / 2 ? 1 : -1);
     }
-    // a macska magától sosem megy el, ezért neki külön út kell kifelé
-    function hazamegy() {
-      kimegy = true; sor = []; i = 0; ido = 0; hely = hol[0]; mag = hol[1]; all(400, [4]);
-      if (mag > 4) ugrik(keretben(hely + kozott(50, 110)), 0);
-      megy(sz + 10, 75, J, 80);
-    }
+    el.addEventListener('mousedown', function (e) { e.preventDefault(); }); // dupla kattintásra ne jelölődjön ki szöveg
     el.addEventListener('pointerdown', function (e) {
-      e.preventDefault(); e.stopPropagation(); kattok++;
-      if (alszik && kattok % 2) rezdul(); else if (alszik || marad) tovabbmegy(); else if (!por) por = 0.0001;
+      e.preventDefault(); e.stopPropagation(); if (e.button) return;
+      var most = e.timeStamp || performance.now(), dupla = most - elozoKatt < DUPLA; elozoKatt = dupla ? 0 : most;
+      if (dupla) {
+        if (szaltoban) { kapcsol = !kapcsol; return; } // majd ha földet ért
+        clearTimeout(keszul); keszul = 0; folall(); valt();
+      } else if (!keszul && !szaltoban) {
+        fenyt(); guggol = mozdit([{ transform: 'none' }, { transform: 'translateY(' + ma * 0.07 + 'px) scale(1.06, .86)' }], { duration: 110, fill: 'forwards', easing: 'ease-out' });
+        keszul = setTimeout(szalto, GUGGOL);
+      }
     });
     function lep(most) {
       var d = elozo ? Math.min(50, most - elozo) : 0; elozo = most;
-      if (por) {
-        por += d / PORGES;
-        if (por >= 1) { por = 0; if (kattok % 2) { ottmarad(); return; } if (kattok && faj === 'macska' && !kimegy) hazamegy(); }
-      } else ido += d;
+      if (!keszul && !szaltoban) ido += d; // kattintás után a szaltó végéig nem megy tovább
       while (i < sor.length && ido >= sor[i].d) { ido -= sor[i].d; i++; }
+      if (i >= sor.length && marad) kerul();
       if (i < sor.length && sor[i].ag && Math.abs(scrollY - gorg) > 4) {
         // elgörgették alóla a szót: felröppen, és onnan megy tovább, ahol éppen van
         while (sor[i].ag) i++;
@@ -635,17 +714,16 @@ document.addEventListener('click', function (e) {
       if (r.raz) { x += 1.5 * Math.sin(ido / 40); }
       if (r.g) y -= 4;
       if (r.hull) y += r.hull * Math.sin(2 * Math.PI * ido / 495) * Math.min(1, 5 * t, 5 * (1 - t));
-      if (por) y += 60 * Math.sin(Math.PI * por);
       kovi -= d;
-      if ((r.zene || r.rog || (r.hu && !r.all)) && !por && kovi <= 0) {
+      if ((r.zene || r.rog || (r.hu && !r.all)) && !keszul && !szaltoban && kovi <= 0) {
         var kx = balra ? sz - w - x : x, ky = innerHeight - ma - 4 - y, jobbra = (balra ? -nez : nez) > 0; // a fúvóka, illetve a seprű vége
         if (r.zene) { szall('.hang', kx + (jobbra ? w * 0.8 : w * 0.2 - (faj === 'cinke' ? 12 : 15)), ky + ma * 0.4, (jobbra ? 1 : -1) * kozott(8, 22), -kozott(26, 40), 2600); kovi = kozott(450, 1100); }
         else if (r.rog) { szall('.szikra', kx + w * (jobbra ? 0.62 : 0.34), ky + ma * 0.9, (jobbra ? -1 : 1) * kozott(30, 110), -kozott(60, 130), 480, 260); kovi = 60; }
         else { szall('.szikra', kx + (jobbra ? 4 : w - 9), ky + ma * kozott(0.76, 0.88), 0, kozott(12, 30), 900); kovi = 110; }
       }
       if (r.ordit) { var bx = balra ? sz - w - x : x; ordit(t, bx, bx + w, innerHeight - 4 - y); } else if (ord) { ord.remove(); ord = null; }
-      kep.style.backgroundPosition = kocka * 100 / (db - 1) + '% 0';
-      el.style.transform = 'translate3d(' + (balra ? sz - w - x : x) + 'px,' + (innerHeight - ma - 4 - y) + 'px,0) scaleX(' + (balra ? -nez : nez) * (r.f || 1) + ') rotate(' + ((por ? 360 * (1 - Math.pow(1 - por, 2)) : 0) + (r.g ? Math.abs(x - r.a) / 28 * 57.3 : 0) + (r.buk ? 360 * r.buk * t : 0) - (r.lejt || 0) - (r.hu ? 9 * Math.cos(x / 45) : 0) + (r.bil ? 1.8 * r.bil * Math.sin(ido * Math.PI / (r.bil > 1 ? 620 : 380)) : 0)) + 'deg)';
+      kocka0(kocka);
+      el.style.transform = 'translate3d(' + (balra ? sz - w - x : x) + 'px,' + (innerHeight - ma - 4 - y) + 'px,0) scaleX(' + (balra ? -nez : nez) * (r.f || 1) + ') rotate(' + ((r.g ? (r.f0 || 0) + t * Math.hypot(r.b - r.a, r.n - r.m) / 30 * 57.3 : 0) + (r.buk ? 360 * r.buk * t : 0) - (r.lejt || 0) - (r.hu ? 9 * Math.cos(x / 45) : 0) + (r.bil ? 1.8 * r.bil * Math.sin(ido * Math.PI / (r.bil > 1 ? 620 : 380)) : 0)) + 'deg)';
       requestAnimationFrame(lep);
     }
     el.style.transform = 'translate3d(-200vw,0,0)';

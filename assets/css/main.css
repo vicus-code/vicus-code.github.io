@@ -529,6 +529,9 @@ html.kezes, html.kezes :not(input, iframe) { cursor: none !important; }
 .uszo b { position: absolute; inset: 0; background: var(--m) 0 0 / 100% 100% no-repeat; }
 .allat b { background-size: calc(var(--n) * 100%) 100%; image-rendering: pixelated; }
 .uszo::after { content: ""; position: absolute; inset: -.9rem; } .uszo.marad::after { inset: -.3rem; }
+/* aki dupla kattintásra ott marad: lágyan elhaló szivárványfény mögötte; az állattal együtt váltja a kockáit */
+.feny { position: absolute; left: 50%; top: 50%; width: var(--fw); height: var(--fh); margin: calc(var(--fh) / -2) 0 0 calc(var(--fw) / -2); background: var(--f) 0 0 / calc(var(--n) * 100%) 100% no-repeat; opacity: 0; transition: opacity .9s; pointer-events: none; }
+.marad > .feny { opacity: 1; }
 /* a juhász furulyájából hangjegyek, a boszorkány seprűjéből szikrák szállnak */
 .szallo { position: fixed; top: 0; left: 0; z-index: 9000; pointer-events: none; } .hang { width: 15px; height: 20px; fill: #fff; } .szikra { width: 5px; height: 5px; background: #ecce78; } .rog { background: #966c46; }
 /* a cinke néha torkaszakadtából kiabál */

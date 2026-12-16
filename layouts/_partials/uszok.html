@@ -9,7 +9,9 @@
 {{- end }}
 {{- /* pixeles állatok és alakok: név, egy kocka szélessége és magassága (képpont), kockák száma, nagyítás (ez adja az egymáshoz mért méretüket); a járásuk a main.js-ben */}}
 {{- range slice (slice "macska" 30 20 27 3) (slice "mokus" 24 17 15 3) (slice "vombat" 38 21 22 3) (slice "varju" 26 18 21 3) (slice "boszorkany" 26 28 10 4) (slice "juhasz" 24 22 15 4) (slice "cinke" 16 13 13 2) }}
-<span class="rajz uszo allat" data-faj="{{ index . 0 }}" style="{{ printf "--w:%d;--h:%d;--n:%d;width:%dpx" (index . 1) (index . 2) (index . 3) (mul (index . 1) (index . 4)) | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (resources.Get (printf "uszo/%s.png" (index . 0))).RelPermalink | safeCSS }}"></b></span>
+{{- /* a maradók szivárványfénye előre megrajzolt kép, minden kockához külön (uszo/feny, 1 képpont = 3 CSS-képpont); csak akkor töltődik le, ha valakire rákattintanak */}}
+{{- $feny := (resources.Get (printf "uszo/feny/%s.png" (index . 0))).Process "webp q82" }}
+<span class="rajz uszo allat" data-faj="{{ index . 0 }}" style="{{ printf "--w:%d;--h:%d;--n:%d;width:%dpx;--f:url(%s);--fw:%dpx;--fh:%dpx" (index . 1) (index . 2) (index . 3) (mul (index . 1) (index . 4)) $feny.RelPermalink (mul 3 (div $feny.Width (index . 3))) (mul 3 $feny.Height) | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (resources.Get (printf "uszo/%s.png" (index . 0))).RelPermalink | safeCSS }}"></b></span>
 {{- end }}
 <svg class="szallo hang" viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v3h-1v-1h-2v5h-1v1h-2v-3h2z"/></svg><i class="szallo szikra" aria-hidden="true"></i><b class="szallo orditas" aria-hidden="true"><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i></b>
 {{- /* a kukkoló: pixeles gyíkember, fejjel lefelé lóg be a képernyő tetején (main.js); kattintásra füstpamacsban tűnik el */}}
