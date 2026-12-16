@@ -528,7 +528,7 @@ html.kezes, html.kezes :not(input, iframe) { cursor: none !important; }
 .rajz.uszo { position: fixed; left: 0; top: 0; height: auto; aspect-ratio: var(--w) / var(--h); z-index: 9000; cursor: url("/kurzor/karmos.png?v=5") 2 3, pointer; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
 .uszo b { position: absolute; inset: 0; background: var(--m) 0 0 / 100% 100% no-repeat; }
 .allat b { background-size: calc(var(--n) * 100%) 100%; image-rendering: pixelated; }
-.uszo::after { content: ""; position: absolute; inset: -.9rem; }
+.uszo::after { content: ""; position: absolute; inset: -.9rem; } .uszo.marad::after { inset: -.3rem; }
 /* a juhász furulyájából hangjegyek, a boszorkány seprűjéből szikrák szállnak */
 .szallo { position: fixed; top: 0; left: 0; z-index: 9000; pointer-events: none; } .hang { width: 15px; height: 20px; fill: #fff; } .szikra { width: 5px; height: 5px; background: #ecce78; } .rog { background: #966c46; }
 /* a cinke néha torkaszakadtából kiabál */
