@@ -9,7 +9,7 @@
 {{- $evek := slice }}{{ range sort . "rend" "desc" }}{{ $ev := substr .rend 0 4 }}{{ if not (in $evek $ev) }}{{ $evek = $evek | append $ev }}{{ end }}{{ end }}
 <dl class="facts cv-list sajto">
   {{- range $ev := $evek }}
-  <dt>{{ if ne $ev "0000" }}{{ $ev }}{{ end }}</dt>
+  <dt>{{ if ne $ev "0000" }}{{ partial "ev.html" $ev }}{{ end }}</dt>
   <dd>
     {{- range sort $tetelek "rend" "desc" }}{{ if eq (substr .rend 0 4) $ev }}
     {{ partial "sajto-sor.html" (dict "t" . "lemez" (cond $.lemez .lemez "") "lemezLink" .lemezLink) }}

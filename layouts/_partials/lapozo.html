@@ -23,8 +23,8 @@
     {{- end }}
   </div>
   <div class="lapozo-sav">
-    <button type="button" class="lapozo-gomb lapozo-elozo">{{ T "prevPage" }}</button>
+    <button type="button" class="lapozo-gomb lapozo-elozo">{{ partial "rajz.html" (dict "n" "nyil1") }}<span class="visually-hidden">{{ T "prevPage" }}</span></button>
     <span class="lapozo-szam" aria-live="polite"></span>
-    <button type="button" class="lapozo-gomb lapozo-kovetkezo">{{ T "nextPage" }}</button>
+    <button type="button" class="lapozo-gomb lapozo-kovetkezo">{{ partial "rajz.html" (dict "n" "nyil2" "class" "tukor") }}<span class="visually-hidden">{{ T "nextPage" }}</span></button>
   </div>
 </div>

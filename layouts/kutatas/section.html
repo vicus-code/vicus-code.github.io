@@ -7,7 +7,7 @@
       {{- $t := . }}
       {{- $items := where $pages "Params.tipus" $t }}
       {{- with $items }}
-      <h2>{{ partial "tipus.html" $t }}</h2>
+      <h2>{{ partial "kezi.html" (dict "t" (partial "tipus.html" $t)) }}</h2>
       <ul class="pubs">{{ range . }}{{ partial "pub-item.html" . }}{{ end }}</ul>
       {{- end }}
     {{- end }}

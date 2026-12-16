@@ -1,0 +1,3 @@
+{{- /* Firka egy szakasz vagy tétel mellé, annak sarkához mérve (a befoglaló elem .jegyes). Bemenet: dict "n" (rajz), "x" és "y" (honnan, rem), "w" (szélesség, rem), "r" (dőlés),
+     "mx" és "my": a helye telefonon; ha nincs megadva, ott nem látszik. */ -}}
+{{- partial "rajz.html" (dict "n" .n "class" (cond (isset . "mx") "jegy mob" "jegy") "style" (printf "--x:%vrem;--y:%vrem;--mx:%vrem;--my:%vrem;--sz:%vrem;rotate:%vdeg" .x .y (.mx | default 0) (.my | default 0) .w (.r | default 0))) -}}

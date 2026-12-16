@@ -9,7 +9,7 @@
 {{- end }}
 <section class="section koncertek" id="koncertek">
   <div class="wrap">
-    <h2>{{ T "concerts" }}</h2>
+    <h2 class="jegyes">{{ partial "jegy.html" (dict "n" "sz-karikak" "x" 22 "y" -4.5 "w" 7 "mx" 13 "my" -1.5) }}{{ partial "kezi.html" (dict "t" (T "concerts")) }}</h2>
     {{- /* a következő események csak akkor, ha van ilyen (üres lista esetén se cím, se „nincs” szöveg); a korábbiak címe csak a felolvasóknak szól */}}
     {{- with $up }}
     <h3>{{ T "upcoming" }}</h3>
@@ -25,9 +25,9 @@
     {{- /* a koncertfotók tömbösítve, mint a Kép vázlatai: egyforma magas, kitöltött sorokban (gallery.sorok, main.js),
          a legújabbal kezdve; a felirat itt a kép alatt áll, mert minden képnek van */}}
     <div class="gallery sorok koncert-galeria">
-      {{- range sort . "datum" "desc" }}
+      {{- range $i, $_ := sort . "datum" "desc" }}
       {{- $ar := "" }}{{ with resources.Get (strings.TrimPrefix "/" .kep) }}{{ $ar = printf "%.3f" (div (float .Width) .Height) }}{{ end }}
-      {{ partial "figure.html" (dict "kep" .kep "alt" (partial "loc.html" (dict "m" . "k" "alt")) "felirat" (partial "loc.html" (dict "m" . "k" "felirat")) "credit" (partial "loc.html" (dict "m" . "k" "credit")) "ar" $ar "sizes" "(min-width: 74rem) 30rem, (min-width: 40rem) 50vw, 92vw") }}
+      {{ partial "figure.html" (dict "kep" .kep "alt" (partial "loc.html" (dict "m" . "k" "alt")) "felirat" (partial "loc.html" (dict "m" . "k" "felirat")) "credit" (partial "loc.html" (dict "m" . "k" "credit")) "ar" $ar "i" $i "sizes" (printf "(min-width: 74rem) %.0frem, (min-width: 40rem) %.0fvw, 92vw" (mul 24 (float $ar)) (mul 30 (float $ar)))) }}
       {{- end }}
     </div>
     {{- end }}{{ end }}

@@ -1,0 +1,34 @@
+{{- /* Több kis rajz egy közös képen, hogy ne kelljen mindegyikért külön kérés, és egyszerre jelenjenek meg.
+     Bemenet: a lap neve ("fej-hu", "fej-en", "evek"). Vissza: dict "u" (a kép címe), "h" (név.tinta → a maszk helye és mérete százalékban).
+     Mindig partialCached-del hívd (a lap neve a kulcs), mert a képet építéskor rakja össze. */ -}}
+{{- $fej := slice "nyil1" "al2" "o1" "o3" "o4" "pikkely3" "csok" "pont2" "pont5" -}}
+{{- $nevek := slice -}}
+{{- if eq . "fej-hu" }}{{ $nevek = $fej | append "n-CV" "n-ZENE" "n-KEP" "n-SZOVEG" "n-LINKEK" "ny-hun" }}{{ end -}}
+{{- if eq . "fej-en" }}{{ $nevek = $fej | append "n-CV" "n-MUSIC" "n-ARTWORK" "n-TEXT" "n-LINKS" "ny-en" }}{{ end -}}
+{{- if eq . "evek" }}{{ range seq 2012 2026 }}{{ $nevek = $nevek | append (string .) }}{{ end }}{{ end -}}
+{{- /* a legnagyobb megjelenés szélessége képpontban; a lapra ennek 2,2-szerese kerül. A böngésző a közös lapot gyengébben kicsinyíti, mint a külön képet:
+     ha a rajz jóval nagyobb a lapon, a vonalai elvékonyodnak, recések lesznek. */ -}}
+{{- $latszik := dict "nyil1" 42 "al2" 140 "o1" 63 "o3" 160 "o4" 164 "pikkely3" 34 "csok" 23 "pont2" 12 "pont5" 13
+  "n-CV" 31 "n-ZENE" 128 "n-KEP" 40 "n-SZOVEG" 99 "n-LINKEK" 132 "n-MUSIC" 128 "n-ARTWORK" 105 "n-TEXT" 72 "n-LINKS" 101 "ny-hun" 116 "ny-en" 103
+  "2012" 63 "2013" 66 "2014" 60 "2015" 66 "2016" 61 "2017" 65 "2018" 66 "2019" 69 "2020" 77 "2021" 68 "2022" 83 "2023" 79 "2024" 82 "2025" 74 "2026" 64 -}}
+{{- /* sorokba rakva, legfeljebb 900 képpont szélesen, a rajzok közt 8 képpont közzel, hogy a szomszéd ne látsszon bele */ -}}
+{{- $koz := 8 }}{{ $szel := 900 }}{{ $x := $koz }}{{ $y := $koz }}{{ $sor := 0 }}{{ $db := slice -}}
+{{- range $n := $nevek }}{{ range $t := slice "s" "k" "p" "v" "f" }}{{ with resources.Get (printf "iras/%s.%s.png" $n $t) -}}
+  {{- $k := . }}{{ $s := int (mul 2.2 (index $latszik $n)) }}{{ if lt $s .Width }}{{ $k = .Resize (printf "%dx" $s) }}{{ end -}}
+  {{- if gt (add $x $k.Width $koz) $szel }}{{ $x = $koz }}{{ $y = add $y $sor $koz }}{{ $sor = 0 }}{{ end -}}
+  {{- $db = $db | append (dict "k" $k "n" (printf "%s.%s" $n $t) "x" $x "y" $y) -}}
+  {{- $x = add $x $k.Width $koz }}{{ $sor = math.Max $sor $k.Height | int -}}
+{{- end }}{{ end }}{{ end -}}
+{{- $mag := add $y $sor $koz -}}
+{{- $elso := (index $db 0).k -}}
+{{- $szurok := slice (images.Padding $koz (sub $szel $koz $elso.Width) (sub $mag $koz $elso.Height) $koz "#00000000") -}}
+{{- $hely := dict -}}
+{{- range $i, $d := $db -}}
+  {{- if $i }}{{ $szurok = $szurok | append (images.Overlay $d.k $d.x $d.y) }}{{ end -}}
+  {{- $w := float $d.k.Width }}{{ $h := float $d.k.Height -}}
+  {{- $hely = merge $hely (dict $d.n (printf "--mp:%.3f%% %.3f%%;--mm:%.3f%% %.3f%%"
+      (mul 100 (div (float $d.x) (sub $szel $w))) (mul 100 (div (float $d.y) (sub $mag $h)))
+      (mul 100 (div $szel $w)) (mul 100 (div $mag $h)))) -}}
+{{- end -}}
+{{- $kep := ($elso | images.Filter $szurok).Process "webp q82" -}}
+{{- return dict "u" $kep.RelPermalink "h" $hely "w" $szel "m" $mag -}}

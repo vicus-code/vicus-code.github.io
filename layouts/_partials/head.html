@@ -7,11 +7,15 @@
 {{- if not .IsHome }}{{ $title = printf "%s · %s" (partial "sima.html" $pt) site.Title }}{{ end }}
 <title>{{ $title }}</title>
 {{- $desc := site.Params.description }}
-{{- if not .IsHome }}
+{{- $leiras := partial "loc.html" (dict "m" .Params "k" "leiras") }}
+{{- if $leiras }}{{ $desc = partial "sima.html" $leiras }}{{ else if not .IsHome }}
   {{- $b := partial "body.html" . | plainify | replaceRE `[⟦⟧]` "" | strings.TrimSpace }}
   {{- with $b }}{{ $desc = . | truncate 180 }}{{ end }}
 {{- end }}
 <meta name="description" content="{{ $desc }}">
+{{- if not .IsHome }}{{ with partialCached "lap.html" (print "fej-" site.Language.Lang) (print "fej-" site.Language.Lang) }}
+<link rel="preload" as="image" type="image/webp" href="{{ .u }}" crossorigin fetchpriority="high">
+{{- end }}{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
@@ -40,9 +44,6 @@
 <link rel="icon" href="{{ "favicon-32.png" | relURL }}?v=7" type="image/png" sizes="32x32">
 <link rel="icon" href="{{ "favicon-192.png" | relURL }}?v=7" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v=7">
-<link rel="preload" href="{{ "fonts/sourceserif-latin-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- /* a dőlt betű is előre töltődik: a rámutatáskor dőltté váló menüpontok így nem villannak és nem ugranak az első rámutatáskor */}}
-<link rel="preload" href="{{ "fonts/sourceserif-latin-italic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- with resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}

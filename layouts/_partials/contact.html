@@ -1,8 +1,6 @@
-<h2>{{ T "contact" }}</h2>
+<h2>{{ partial "kezi.html" (dict "t" (T "contact")) }}</h2>
 {{- with partial "loc.html" (dict "m" .Params "k" "kapcsolat") }}<div class="prose">{{ partial "md.html" . }}</div>{{ end }}
 {{- with partial "loc.html" (dict "m" .Params "k" "email") }}
 <p class="email-line"{{ with partial "loc.html" (dict "m" $.Params "k" "email_olvaso") }} aria-label="{{ . }}"{{ end }}>{{ . }}</p>
 {{- end }}
-{{- /* az e-mail-cím alatt a feliratkozó űrlap */}}
-{{ partial "feliratkozas.html" . }}
 {{- /* a linkek (Instagram, Ágencia, Subvert, YouTube, Behance, Academia.edu) nem ismétlődnek itt: ott vannak az alsó menüben */}}

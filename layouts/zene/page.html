@@ -5,7 +5,7 @@
     <div>
       {{- with .Params.borito }}
       <figure>
-        {{ partial "img.html" (dict "src" . "alt" (partial "loc.html" (dict "m" $.Params "k" "borito_alt") | default $t) "class" "cover" "sizes" "(min-width: 52rem) 40vw, 92vw" "loading" "eager") }}
+        <div class="keretes">{{ partial "img.html" (dict "src" . "alt" (partial "loc.html" (dict "m" $.Params "k" "borito_alt") | default $t) "class" "cover" "sizes" "(min-width: 52rem) 40vw, 92vw" "loading" "eager") }}{{ partial "keret.html" (dict "i" 0 "vekony" true) }}</div>
         {{- with partial "loc.html" (dict "m" $.Params "k" "borito_credit") }}<figcaption>{{ partial "md.html" . }}</figcaption>{{ end }}
       </figure>
       {{- end }}
@@ -28,14 +28,14 @@
       </ul>
       {{- end }}
       {{- with partial "loc.html" (dict "m" .Params "k" "szamok") }}
-      <h2>{{ T "tracks" }}</h2>
+      <h2>{{ partial "kezi.html" (dict "t" (T "tracks")) }}</h2>
       <ol class="tracks">
         {{- range . }}<li>{{ partial "md.html" . }}</li>{{ end }}
       </ol>
       {{- end }}
       {{- with partial "body.html" . }}<div class="prose">{{ partial "todo.html" . }}</div>{{ end }}
       {{- with .Params.kritikak }}
-      <h2>{{ T "press" }}</h2>
+      <h2>{{ partial "kezi.html" (dict "t" (T "press")) }}</h2>
       {{- /* ugyanaz az évenkénti, egysoros lista, mint a Linkek oldalon, csak a lemez címe nélkül */}}
       {{ partial "megjelenesek.html" (dict "lapok" (slice $) "lemez" false) }}
       {{- end }}
@@ -53,11 +53,11 @@
   {{- with .Params.kepek }}
   {{- $cim := partial "loc.html" (dict "m" $.Params "k" "kepek_cim") }}
   <section class="section">
-    <h2>{{ $cim | default (T "photos") }}</h2>
+    <h2>{{ with $cim }}{{ . }}{{ else }}{{ partial "kezi.html" (dict "t" (T "photos")) }}{{ end }}</h2>
     <div class="gallery sorok fotosor">
-      {{- range . }}
+      {{- range $i, $_ := . }}
       {{- $ar := "" }}{{ with resources.Get (strings.TrimPrefix "/" .kep) }}{{ $ar = printf "%.3f" (div (float .Width) .Height) }}{{ end }}
-      {{ partial "figure.html" (dict "kep" .kep "alt" (partial "loc.html" (dict "m" . "k" "alt")) "felirat" (partial "loc.html" (dict "m" . "k" "felirat")) "credit" (cond (not $cim) (partial "loc.html" (dict "m" . "k" "credit")) "") "ar" $ar "sizes" "(min-width: 74rem) 30rem, (min-width: 40rem) 50vw, 92vw") }}
+      {{ partial "figure.html" (dict "kep" .kep "alt" (partial "loc.html" (dict "m" . "k" "alt")) "felirat" (partial "loc.html" (dict "m" . "k" "felirat")) "credit" (cond (not $cim) (partial "loc.html" (dict "m" . "k" "credit")) "") "ar" $ar "i" $i "sizes" (printf "(min-width: 74rem) %.0frem, (min-width: 40rem) %.0fvw, 92vw" (mul 24 (float $ar)) (mul 30 (float $ar)))) }}
       {{- end }}
     </div>
   </section>

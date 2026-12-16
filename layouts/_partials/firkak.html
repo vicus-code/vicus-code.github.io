@@ -1,0 +1,39 @@
+{{- /* Firkák az oldalak fejében és margóján: kevés van belőlük, és mindegyiknek köze van ahhoz, ami mellett áll (a Kép mellett szempár, a síró Mária mellett könnyező arc,
+     a lemezek oldalán a lemezhez illő rajz). Ami egy szakaszhoz vagy tételhez tartozik, azt az adott sablon teszi ki (jegy.html).
+     n: rajz, b: balról (%), t: fentről (rem), w: szélesség (rem), r: dőlés. „m”: telefonon is látszik, ott a helye „mb” és „mt”. Nem kattinthatók. */ -}}
+{{- $ki := slice -}}
+{{- if .IsHome }}{{ $ki = slice
+    (dict "n" "ember" "b" "77%" "t" "8rem" "w" 11 "r" 4 "m" 1 "mb" "60%" "mt" "17rem")
+    (dict "n" "inda" "b" "40%" "t" "29rem" "w" 22 "r" -7)
+    (dict "n" "pikkely3" "b" "84%" "t" "37rem" "w" 6 "r" 9 "m" 1 "mb" "66%" "mt" "38rem") -}}
+{{- else if .IsPage }}
+  {{- $lap := dict
+    "inertia" (dict "n" "kekvirag1" "b" "14%" "t" "47rem" "w" 6)
+    "gilles-in-the-red" (dict "n" "firka2" "b" "9%" "t" "44rem" "w" 5 "r" -20)
+    "bocs-h-elek" (dict "n" "kekvirag3" "b" "20%" "t" "50rem" "w" 8)
+    "exeim-a-csicskaim" (dict "n" "sz-ujj" "b" "24%" "t" "46rem" "w" 7 "r" -8)
+    "riot-women-vol-1" (dict "n" "tuz" "b" "11%" "t" "45rem" "w" 10)
+    "girlz-disorder-vol-4" (dict "n" "csillag2" "b" "27%" "t" "43rem" "w" 4 "r" 12)
+    "ki-mint-veti-agyat" (dict "n" "zongora" "b" "66%" "t" "42rem" "w" 10 "r" -5)
+    "parasztta-leendes" (dict "n" "inda" "b" "5%" "t" "46rem" "w" 18 "r" -5)
+    "ellendpont-25" (dict "n" "sz-hagyma" "b" "22%" "t" "45rem" "w" 8)
+    "lonesome-hot-dudes-split" (dict "n" "sziv2" "b" "30%" "t" "48rem" "w" 2.2)
+    "dust-dirt-clay" (dict "n" "hegy" "b" "8%" "t" "44rem" "w" 17)
+    "the-many-stages-of-grief" (dict "n" "arc" "b" "17%" "t" "44rem" "w" 8)
+    "festmeny" (dict "n" "alma" "b" "72%" "t" "6.5rem" "w" 9 "r" 5)
+    "foto" (dict "n" "sz-szempar" "b" "66%" "t" "8rem" "w" 12)
+    "zine" (dict "n" "fuzet" "b" "64%" "t" "9rem" "w" 13 "r" 4)
+    "kollazs" (dict "n" "kusza" "b" "58%" "t" "8rem" "w" 17)
+    "tanulmany" (dict "n" "ember" "b" "78%" "t" "7.5rem" "w" 8)
+    "vazlat" (dict "n" "pikkely2" "b" "69%" "t" "6.5rem" "w" 8)
+    "fanzin-anatomia" (dict "n" "fuzet" "b" "76%" "t" "9rem" "w" 12 "r" 6) -}}
+  {{- with index $lap .File.ContentBaseName }}{{ $ki = slice . }}{{ end -}}
+{{- else }}{{ $ki = index (dict
+    "zene" (slice (dict "n" "sz-kaosz" "b" "61%" "t" "7rem" "w" 13 "r" -8 "m" 1 "mb" "62%" "mt" "9.6rem" "ms" .6))
+    "vizualis" (slice (dict "n" "sz-szempar" "b" "68%" "t" "8rem" "w" 12 "r" 3 "m" 1 "mb" "67%" "mt" "9rem" "ms" .52))
+    "linkek" (slice (dict "n" "laptop" "b" "40%" "t" "7rem" "w" 13 "r" -3 "m" 1 "mb" "60%" "mt" "9.6rem" "ms" .62))) .Section | default slice }}{{ end -}}
+{{- with $ki }}
+<div class="firkak" aria-hidden="true">
+{{- range . }}{{ partial "rajz.html" (dict "n" .n "class" (cond (isset . "m") "firka mob" "firka") "style" (printf "--b:%s;--t:%s;--mb:%s;--mt:%s;--ms:%v;--sz:%vrem;rotate:%vdeg" .b .t (.mb | default .b) (.mt | default .t) (.ms | default .72) .w (.r | default 0))) }}{{ end -}}
+</div>
+{{- end }}

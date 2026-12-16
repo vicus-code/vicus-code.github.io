@@ -1,10 +1,10 @@
 {{- with .bandcamp -}}
-<div class="embed" data-src="https://bandcamp.com/EmbeddedPlayer/album={{ . }}/size=large/bgcol=ffffff/linkcol=000000/artwork=small/tracklist=false/transparent=true/" data-height="120" data-title="{{ partial "sima.html" $.title }} – Bandcamp">
-  <button class="btn btn-red" type="button">{{ T "loadPlayer" }}</button>
+<div class="embed" data-src="https://bandcamp.com/EmbeddedPlayer/album={{ . }}/size=large/bgcol=333333/linkcol=ffffff/artwork=small/tracklist=false/transparent=true/" data-height="120" data-title="{{ partial "sima.html" $.title }} – Bandcamp">
+  <button class="btn lejatszas" type="button">{{ partial "rajz.html" (dict "n" "gomb3" "class" "ikon") }}{{ partial "kezi.html" (dict "t" (strings.TrimPrefix "▶ " (T "loadPlayer"))) }}</button>
 </div>
 {{- end -}}
 {{- with .youtube -}}
 <div class="embed video" data-src="https://www.youtube-nocookie.com/embed/{{ . }}?autoplay=1" data-title="{{ partial "sima.html" $.title }} – YouTube">
-  <button class="btn btn-red" type="button">{{ T "loadVideo" }}</button>
+  <button class="btn lejatszas" type="button">{{ partial "rajz.html" (dict "n" "gomb3" "class" "ikon") }}{{ partial "kezi.html" (dict "t" (strings.TrimPrefix "▶ " (T "loadVideo"))) }}</button>
 </div>
 {{- end -}}

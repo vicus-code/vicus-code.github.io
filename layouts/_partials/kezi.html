@@ -1,0 +1,21 @@
+{{- /* Szöveg kézírással: ha a szó le van írva (assets/iras), a kézírás látszik, a szöveg a felolvasóknak és a keresőknek megmarad;
+     ha nincs, sima betűvel. Bemenet: dict "t" (szöveg), "v" (változat: "n" = nagybetűs, a fejlécbe), "class", "lap" (közös lap neve, lásd lap.html). */ -}}
+{{- $t := .t | default "" | string -}}
+{{- $kis := dict "CV" "m-cv" "Zene" "m-zene" "Kép" "m-kep" "Szöveg" "m-szoveg" "Linkek" "m-linkek" "Music" "m-music" "Artwork" "m-artwork" "Text" "m-text" "Links" "m-links"
+  "Bárdits Éva" "bardits-eva" "Éva Bárdits" "eva-bardits"
+  "Munka" "c-munka" "Tanulmányok" "c-tanulmanyok" "Díjak, ösztöndíjak" "c-dijak" "Előadás, workshop" "c-eloadas" "Aktivizmus" "c-aktivizmus" "Elérhetőség" "c-elerhetoseg"
+  "Work" "c-work" "Education" "c-education" "Awards, scholarships" "c-awards" "Talks, workshops" "c-talks" "Activism" "c-activism" "Contact" "c-contact"
+  "Kutatás" "s-kutatas" "Cikk" "s-cikk" "Fordítás" "s-forditas" "E-mail" "email"
+  "Zine" "w-zine" "Kollázs" "w-kollazs" "Festmény" "w-festmeny" "Vázlat" "w-vazlat" "Fotó" "w-foto" "Tanulmány" "w-tanulmany" "Collage" "w-collage" "Painting" "w-painting" "Sketch" "w-sketch" "Photo" "w-photo" "Study" "w-study"
+  "Koncertek" "w-koncertek" "Számok" "w-szamok" "Fotók" "w-fotok" "Megjelenések" "w-megjelenesek" "Concerts" "w-concerts" "Tracks" "w-tracks" "Photos" "w-photos" "Press" "w-press"
+  "Research" "w-research" "Articles" "w-articles" "Translation" "w-translation" "Közreműködés" "w-kozremukodes" "Contributions" "w-contributions" "Lejátszás" "w-lejatszas" "Play" "w-play" -}}
+{{- $nagy := dict "CV" "n-CV" "Zene" "n-ZENE" "Kép" "n-KEP" "Szöveg" "n-SZOVEG" "Linkek" "n-LINKEK" "Music" "n-MUSIC" "Artwork" "n-ARTWORK" "Text" "n-TEXT" "Links" "n-LINKS" -}}
+{{- /* a sor alá lógó szár (p, g, j) aránya, hogy a szavak egy alapvonalon álljanak */ -}}
+{{- $le := dict "m-kep" .27 "m-szoveg" .36 "c-dijak" .3 "c-eloadas" .27 "c-elerhetoseg" .28 "c-awards" .3 "c-talks" .22 "c-tanulmanyok" .12 "s-forditas" .3 "s-cikk" .1 "c-aktivizmus" .12 "2009" .25 "1999" .2 "c-education" .12
+  "w-festmeny" .36 "w-tanulmany" .42 "w-collage" .24 "w-painting" .38 "w-photo" .4 "w-study" .4 "w-fotok" .1 "w-megjelenesek" .38 "w-photos" .4 "w-press" .48 "w-play" .4 "w-lejatszas" .3 "w-contributions" .2 "w-kozremukodes" .15 -}}
+{{- $f := index (cond (eq .v "n") $nagy $kis) $t -}}
+{{- if and (not $f) (findRE `^(199[7-9]|20[01]\d|202[0-6])$` $t) }}{{ $f = $t }}{{ end -}}
+{{- if $f -}}
+<span class="iras {{ .class }}" style="--le:{{ index $le $f | default 0 }}{{ if strings.HasPrefix $f "w-" }};--lep:.9{{ end }}">{{ partial "rajz.html" (dict "n" $f "lap" .lap) }}<span class="visually-hidden">{{ $t }}</span></span>
+{{- else -}}<span class="szedett">{{ $t }}</span>
+{{- end -}}

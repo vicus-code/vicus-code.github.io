@@ -6,7 +6,9 @@
   <header class="page-head">
     {{ partial "kicker.html" (dict "p" . "utana" (.Params.evek | default .Date.Year)) }}
     {{- if .Draft }}<span class="draft-badge">{{ T "draftLong" }}</span>{{ end }}
-    <h1>{{ partial "md.html" (partial "loc.html" (dict "m" .Params "k" "title")) }}</h1>
+    {{- $cim := partial "loc.html" (dict "m" .Params "k" "title") }}
+    {{- $kezi := partial "kezi.html" (dict "t" $cim) }}
+    <h1>{{ if in $kezi "iras" }}{{ $kezi }}{{ else }}{{ partial "md.html" $cim }}{{ end }}</h1>
     {{- if not $reszek }}{{ partial "inline/kep-adatok.html" . }}{{ end }}
   </header>
   {{- if $reszek }}
@@ -32,13 +34,13 @@
   {{- /* más zine-ek, amelyekben Éva részt vett (Zine oldal: NEM!-zine-ek, Hüvelygomba), évvel és linkkel */}}
   {{- with .Params.kozremukodes }}
   <section class="section kep-resz">
-    <h2>{{ T "contributions" }}</h2>
+    <h2>{{ partial "kezi.html" (dict "t" (T "contributions")) }}</h2>
     {{- /* évenként: az év egyszer, mellette az abban az évben megjelent tételek egymás alatt */}}
     {{- $tetelek := . }}
     {{- $evek := slice }}{{ range . }}{{ if not (in $evek .ev) }}{{ $evek = $evek | append .ev }}{{ end }}{{ end }}
     <dl class="facts cv-list kozremukodes">
       {{- range $ev := $evek }}
-      <dt>{{ $ev }}</dt>
+      <dt>{{ partial "ev.html" $ev }}</dt>
       <dd>{{ range $tetelek }}{{ if eq .ev $ev }}<p>{{ partial "md.html" (partial "loc.html" (dict "m" . "k" "szoveg")) }}</p>{{ end }}{{ end }}</dd>
       {{- end }}
     </dl>

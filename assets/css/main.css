@@ -1,48 +1,19 @@
 /* ==========================================================================
    Bárdits Éva – weboldal
-   Egy betűcsalád minden szövegre: Source Serif 4 (ingyenes, SIL Open Font License, static/fonts).
-   A különbséget csak a méret, a vastagság, a dőlés és a szín adja; csupa nagybetűs (verzál) szöveg nincs.
-   Három betűméret (cím, szöveg, apró), három vastagság (300, 400, 700), három szín (fekete, szürke, fehér).
+   Két hang van. A kéz (assets/iras): ami az oldalé és Éváé – címek, szakaszcímek, menü, évszámok, gombok, keretek, firkák; ez a nagy, ez a színes.
+   A szedés: ami adat és olvasnivaló – egyetlen egyszerű, talpatlan betű (Verdana, 1996: a kilencvenes évek weboldalainak betűje, a gépé), egy méret és egy apró, fehér és szürke;
+   szedett szöveg sosem nagy és sosem színes. A kettő ott találkozik, ahol a kéz jelöl valamit a szedésen: rámutatva aláhúzza, a menüben bekarikázza.
    Részek: betűk · színek és méretek · alap · szedés · fejléc · szakaszok · kiadványok · sajtó ·
    események és idővonal · képek · szövegek · CV · lábléc · nyitóoldal · díszek · lapozható zine · nyomtatás
    ========================================================================== */
 
-/* --- Betűk --- */
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/sourceserif-latin-normal.woff2") format("woff2");
-  font-weight: 200 900; font-style: normal; font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/sourceserif-latin-ext-normal.woff2") format("woff2");
-  font-weight: 200 900; font-style: normal; font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/sourceserif-latin-italic.woff2") format("woff2");
-  font-weight: 200 900; font-style: italic; font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/sourceserif-latin-ext-italic.woff2") format("woff2");
-  font-weight: 200 900; font-style: italic; font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 /* --- Színek, méretek --- */
 :root {
-  --serif: "Source Serif", "Iowan Old Style", Georgia, serif;
-  /* Szedés – egy betű (Source Serif 4), három méret, három vastagság, verzál nélkül:
-     cím    – az oldal neve (h1): 300 (vékony)
-     szöveg – minden olvasnivaló, a tételek neve is (h3): 400; a szakaszcím (h2) 700; dőlt csak mű címe és idézet
-     apró   – menü, címke, gomb, dátum, év, képaláírás: 400 (a név bal fent és a kiválasztott év 700) */
+  --betu: Verdana, "DejaVu Sans", Geneva, sans-serif;
+  /* Szedés: szöveg és apró; a --t-cim a leírt címek (h1) egysége. A még le nem írt címek is csak kicsit nagyobbak a szövegnél, félkövéren. */
   --t-cim: clamp(2rem, 3vw + .9rem, 3.25rem);
-  --t-body: clamp(1.0625rem, .25vw + 1rem, 1.1875rem);
-  --t-small: .875rem;
+  --t-body: .9375rem;
+  --t-small: .75rem;
   --wrap: 72rem;
   --measure: 36rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
@@ -51,11 +22,11 @@
   --szakasz: clamp(2.5rem, 5vw, 4rem);
   /* listák: egy sor függőleges térköze, és az év/hónap oszlop szélessége (CV, Szöveg, Sajtó, Közreműködés) */
   --sor: .75rem;
-  /* Színek: csak fekete, szürke és fehér (fehér háttér, fekete szöveg) */
-  --paper: #ffffff; --paper-2: #ebebeb; --ink: #000000; --muted: #646464; --line: #c5c5c5;
+  /* Színek: fekete háttér, fehér szöveg, szürke apró; a rajzok színei lejjebb, a FÜZET résznél */
+  --paper: #000000; --paper-2: #1c1c1c; --ink: #ffffff; --muted: #b0b0b0; --line: #4a4a4a;
   /* képek (borítók, fotók, festmények, portré): szögletes sarok (a Kép és a lemezek gombjai négyzetesek), rámutatásra puha derengés */
   --kep-feny: 0 0 1.6rem rgba(0, 0, 0, .18), 0 0 .35rem rgba(0, 0, 0, .22);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* --- Alap --- */
@@ -65,11 +36,10 @@ body {
   margin: 0;
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--betu);
   font-size: var(--t-body);
-  line-height: 1.6;
+  line-height: 1.75;
   font-weight: 400;
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -84,29 +54,33 @@ hr { border: 0; margin: 3rem 0; }
 .measure { max-width: var(--measure); }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 10; }
 .skip:focus { left: 0; }
-.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* a fejléc és a tartalom a díszek fölött; a menü legfölül (a nagy rajzok és felhők benyúlhatnak alá, de nem takarják a betűit) */
 main, .site-header { position: relative; z-index: 1; }
 .site-header { z-index: 2; }
 
 /* --- Szedés --- */
+/* alcímek: saját pixelbetű (Weboldal-grafika/kezirat/pixelbetu.py); 10 képpont a betűméret, ezért 20px-en 2px, 30px-en 3px egy kocka */
+@font-face { font-family: "Fuzet Pixel"; src: url("/fonts/fuzet-pixel.woff") format("woff"); font-weight: 400; font-display: swap; }
+:root { --pixel: "Fuzet Pixel", var(--betu); }
 h1, h2, h3, h4 { margin: 0 0 .6em; text-wrap: balance; font-weight: 400; }
 /* cím: minden oldalon egy méret */
-h1 { font-family: var(--serif); font-size: var(--t-cim); font-weight: 300; line-height: 1.05; letter-spacing: -.01em; hyphens: auto; overflow-wrap: break-word; }
+h1 { font-family: var(--betu); font-size: var(--t-cim); font-weight: 300; line-height: 1.05; letter-spacing: -.01em; hyphens: auto; overflow-wrap: break-word; }
+h1:not(:has(.iras)) { font-family: var(--pixel); font-size: 1.875rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; hyphens: manual; }
 /* szöveg – a tétel neve is az, csak a helye más */
-h3 { font-family: var(--serif); font-size: var(--t-body); font-weight: 400; line-height: 1.35; letter-spacing: 0; }
+h3 { font-family: var(--pixel); font-size: 1.25rem; font-weight: 400; line-height: 1.35; letter-spacing: 0; }
 /* apró: címke */
 .label, .kicker, nav, .btn, th, .facts dt, .lapozo-sav, .site-name {
-  font-family: var(--serif); font-size: var(--t-small); font-weight: 400; line-height: 1.4; letter-spacing: 0;
+  font-family: var(--betu); font-size: var(--t-small); font-weight: 400; line-height: 1.4; letter-spacing: 0;
 }
-/* a szakaszcím a szöveg méretében, félkövéren; a név bal fent és a kiválasztott év is félkövér */
-h2 { font-family: var(--serif); font-size: var(--t-body); font-weight: 700; line-height: 1.35; letter-spacing: 0; margin: 0 0 1.25rem; }
+/* a szakaszcím pixelbetűvel; a név bal fent és a kiválasztott év is félkövér */
+h2 { font-family: var(--pixel); font-size: 1.25rem; font-weight: 400; line-height: 1.35; letter-spacing: 0; margin: 0 0 1.25rem; }
 .site-name { font-weight: 700; }
 /* ha a szakaszcím nem az első egy oszlopban (lemez oldala, CV), ugyanannyi hely kerül fölé */
 h2:not(:first-child), .cv h2 { margin-top: 2.5rem; }
 /* apró: adat (kisbetűs) */
 .meta, figcaption, .date, .draft-badge, .tracks li::marker {
-  font-family: var(--serif); font-size: var(--t-small); font-weight: 400; line-height: 1.45;
+  font-family: var(--betu); font-size: var(--t-small); font-weight: 400; line-height: 1.45;
   letter-spacing: 0; font-variant-numeric: tabular-nums;
 }
 /* szürke: minden kísérő adat és címke; fekete: a szöveg, a címek, és amire rámutatnak vagy ami ki van választva */
@@ -120,19 +94,15 @@ em, i { font-style: italic; }
 .links a, .btn, .site-nav a, .kicker a, .lapozo-gomb { color: var(--muted); text-decoration: none; }
 .links a:hover, .btn:hover, .site-nav a:hover, .site-nav a[aria-current="page"], .kicker a:hover, .lapozo-gomb:hover { color: var(--ink); }
 .btn { display: inline-block; background: none; border: 0; padding: 0; cursor: pointer; }
-/* a tételek címei (Szöveg, Koncertek, Linkek; a Kép és a Zene képgombjai alatt): aláhúzás nélkül, rámutatva dőltek */
+/* a tételek címei (Szöveg, Koncertek, Linkek; a Kép és a Zene képgombjai alatt): aláhúzás nélkül; rámutatva egy kézzel húzott vonal kerül alájuk, soronként */
 a.dolt { text-decoration: none; }
-a.dolt:hover, a.dolt:focus-visible, .card:hover h3, .card:focus-visible h3 { font-style: italic; }
-/* a dőlt betű keskenyebb: egy láthatatlan, álló másolat ugyanabban a cellában tartja a cím szélességét és magasságát
-   (cim-link.html, release-card.html, vizualis/section.html) */
-a.dolt { display: inline-grid; }
-h3.dolt { display: grid; }
-.dolt > span, .dolt::before { grid-area: 1 / 1; }
-.dolt::before { content: attr(data-t); visibility: hidden; pointer-events: none; user-select: none; font-style: normal; }
-/* a koncertlistában a linkes sorok címe végén egy kis szürke ferde nyíl (rámutatva fekete); a láthatatlan másolat neki is helyet hagy */
+a.dolt:hover > span, a.dolt:focus-visible > span, .card:hover h3.dolt > span, .card:focus-visible h3.dolt > span, .prose a:hover, .meta a:hover, dd a:hover {
+  background: url("/kurzor/alahuz.png") 0 100% / 100% .28em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration-color: transparent;
+}
+.dolt > span { padding-bottom: .12em; }
+/* a koncertlistában a linkes sorok címe végén egy kis szürke ferde nyíl (rámutatva fehér) */
 .link-jel { display: inline-block; width: .62em; height: .62em; margin-left: .3em; vertical-align: .02em; fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-linecap: square; }
 a.dolt:hover .link-jel, a.dolt:focus-visible .link-jel { stroke: var(--ink); }
-.dolt.jeles::before { padding-right: .92em; }
 .dolt .nw { white-space: nowrap; }
 
 /* Jóváhagyásra váró szöveg (⟦…⟧) – csak az előnézetben látszik így */
@@ -152,7 +122,7 @@ mark.todo {
 .banan-jel { display: block; align-self: center; line-height: 0; --banan: 1.75rem; margin-block: calc((var(--t-small) * 1.4 - var(--banan)) / 2); }
 .banan-jel img { display: block; height: var(--banan); width: auto; }
 .fejsor .site-nav { grid-area: menu; justify-self: end; }
-.nyelv { grid-area: nyelv; justify-self: end; margin-left: 1.25rem; font-family: var(--serif); font-size: var(--t-small); line-height: calc(var(--t-small) * 1.4); color: var(--muted); text-decoration: none; }
+.nyelv { grid-area: nyelv; justify-self: end; margin-left: 1.25rem; font-family: var(--betu); font-size: var(--t-small); line-height: calc(var(--t-small) * 1.4); color: var(--muted); text-decoration: none; }
 .nyelv { font-style: italic; }
 .nyelv:hover, .nyelv:focus-visible { color: var(--ink); font-style: normal; }
 /* keskeny képernyőn: fent a név és a nyelv, alattuk a menü */
@@ -202,7 +172,6 @@ mark.todo {
 .label-motto { white-space: pre-line; margin: 0; }
 /* mellette a színes banánlogó, viszonylag nagyban */
 .agencia { display: flex; align-items: center; gap: clamp(3rem, 10vw, 8rem); }
-.agencia-banan { flex: none; width: clamp(4rem, 9vw, 7rem); height: auto; }
 
 /* Koncertek a Zene oldalon (koncertek.html): az alcímek h3-ak; a koncertfotók tömbösítve (gallery.sorok), a felirat a kép alatt */
 .koncert-galeria { margin-top: 2.5rem; }
@@ -298,17 +267,10 @@ body > main { padding-bottom: clamp(4rem, 9vw, 7.5rem); }
   .linkek-oldal { grid-template-columns: minmax(0, 1fr) 16rem; column-gap: clamp(3rem, 7vw, 6rem); }
   .profilok { order: 0; position: sticky; top: 2rem; margin-top: -.2rem; }
 }
-.profilok .linksor-al { padding-left: 2.3rem; }
-/* profilok és linkek egymás alatt, előttük a logójuk (Linkek oldal, linksor.html) */
-.linksor { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
-.linksor a, .linksor-cim { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; }
-.linksor a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.linksor .ikon { flex: none; width: 1.5rem; height: 1.5rem; display: block; }
-.linksor .ikon svg { display: block; width: 100%; height: 100%; }
-/* a Bandcamp-oldalak a „Bandcamp” sor alatt, beljebb húzva */
-.linksor-al { list-style: none; margin: .55rem 0 0; padding: 0 0 0 calc(2.3rem + 1.5rem); display: grid; gap: .45rem; }
-/* a Bandcamp alatti projektnevek kisebbek (a kis betű mérete), mint a tételek alatti adatok */
-.linksor-al { font-size: var(--t-small); line-height: 1.45; gap: .3rem; margin-top: .4rem; }
+/* profilok: csak a színes logók, két sorban, hármasával (Linkek oldal, linksor.html) */
+.linksor { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 2.25rem); gap: 1.75rem 2.75rem; }
+.linksor a { display: block; } .linksor .ikon { width: 2.25rem; height: 2.25rem; }
+.ikon { display: block; flex: none; } .ikon svg { display: block; width: 100%; height: 100%; }
 
 /* minden oldal legalább a képernyő magasságú */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
@@ -320,14 +282,13 @@ body > main { flex: 1; }
    a két sorköz különbsége (1,15 és 1,05) miatt fél sorközkülönbséggel (0,05 em) feljebb. --- */
 .nyito { --sor: calc(var(--t-cim) * 1.15); padding-top: calc(var(--fej) - var(--t-cim) * .05); }
 .kind-home main { padding-bottom: var(--fej); }
-.nyito-nev, .nyito-menu a { font-family: var(--serif); font-size: var(--t-cim); line-height: 1.15; letter-spacing: 0; }
+.nyito-nev, .nyito-menu a { font-family: var(--betu); font-size: var(--t-cim); line-height: 1.15; letter-spacing: 0; }
 .nyito-nev { margin: 0 0 var(--sor); font-weight: 200; font-style: normal; hyphens: none; }
 .nyito-menu ul { list-style: none; margin: 0; padding: 0; display: grid; justify-items: start; }
 /* a sor magassága pontosan egy sorköz (a li és a p saját sorköze nem nyújtja meg) */
 .nyito-menu li { display: flex; }
 .nyito-menu a { font-weight: 300; color: var(--ink); text-decoration: none; }
 /* rámutatva dőlt lesz (ugyanazzal a vastagsággal); a név sosem */
-.nyito-menu a:hover, .nyito-menu a:focus-visible { font-style: italic; }
 
 /* Rámutatáskor dőltté váló szöveg ugrás nélkül: két láthatatlan, nulla magas másolat (::before álló, ::after dőlt)
    lefoglalja a szélesebb változat helyét. Így a doboz mindig
@@ -398,7 +359,7 @@ body > main { flex: 1; }
 .cv-list { display: grid; grid-template-columns: var(--evoszlop) minmax(0, 1fr); column-gap: var(--evkoz); row-gap: .45rem; align-items: baseline; margin: 0 0 1.5rem; }
 .cv-list dd { margin: 0; }
 .cv-list dt, .pubs .year {
-  font-family: var(--serif); font-size: inherit; font-weight: 300; line-height: inherit; letter-spacing: 0;
+  font-family: var(--betu); font-size: inherit; font-weight: 300; line-height: inherit; letter-spacing: 0;
   color: var(--ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap;
 }
 @media (max-width: 30rem) {
@@ -416,10 +377,10 @@ body > main { flex: 1; }
 .nagykep figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 3rem var(--gutter) 1.25rem; box-sizing: border-box; cursor: zoom-out; }
 .nagykep img { min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: pointer; }
 .nagykep figcaption { padding: 0; text-align: center; cursor: auto; }
-.nagykep-zar { position: absolute; top: .5rem; right: var(--gutter); background: none; border: 0; padding: .25rem; font: 300 1.75rem/1 var(--serif); color: var(--muted); cursor: pointer; }
+.nagykep-zar { position: absolute; top: .5rem; right: var(--gutter); background: none; border: 0; padding: .25rem; font: 300 1.75rem/1 var(--betu); color: var(--muted); cursor: pointer; }
 .nagykep-zar:hover, .nagykep-zar:focus-visible { color: var(--ink); }
 
-/* --- Feliratkozó űrlap (feliratkozas.html; CV az e-mail alatt, Linkek a profilok alatt): e-mail és gomb egymás alatt.
+/* --- Feliratkozó űrlap (feliratkozas.html; a Linkek oldalon, a profilok alatt): e-mail és gomb egymás alatt.
    Fölötte kicsi szürke címke; a mező vékony szürke keretben, szögletesen; a gomb fekete keretes, rámutatva dőlt --- */
 .feliratkozas { display: grid; gap: .8rem; max-width: 20rem; margin: 0; }
 .profilok .feliratkozas { margin-top: 2.5rem; }
@@ -428,7 +389,211 @@ body > main { flex: 1; }
 .feliratkozas input { font: inherit; font-size: var(--t-body); line-height: 1.4; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: 0; padding: .4rem .55rem; width: 100%; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
 .feliratkozas input:focus-visible { outline: 1px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
 .feliratkozas button { justify-self: start; margin-top: .2rem; font: inherit; font-size: var(--t-body); line-height: 1.4; color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 0; padding: .4rem 1rem; cursor: pointer; }
-.feliratkozas button:hover, .feliratkozas button:focus-visible { font-style: italic; }
 /* a gomb alatt egy mondat arról, hogy ez hírlevél; kicsi és szürke, mint a címke */
 .feliratkozas-adat { margin: .1rem 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
 .feliratkozas-adat p { margin: 0; }
+
+/* ==========================================================================
+   FÜZET – kézírás fekete alapon (tervváltozat)
+   A szavak, évszámok, keretek, firkák: assets/iras/*.png (kezi.html, ev.html, keret.html, firkak.html, rajz.html).
+   A színekről lejjebb, a betűkről a fájl elején.
+   ========================================================================== */
+/* színek: fehér és két pasztell (a Greener-zine borítójáról), ahogy papíron is két toll volt. Kék: a kék toll rajzai és a jelölések (nyíl, karika, aláhúzás);
+   rózsaszín: a piros toll rajzai, az évszámok, a rámutatás. A leírt szavak, a filc és a keretek fehérek. Más szín csak a képeken és a kurzoron van. */
+:root { --toll: #6fc3e6; --eg: var(--toll); --piros: #f4a8c6; --szurke: #a6a6a6; --filc: #ffffff; --kep-feny: none; }
+@media print { :root { --paper: #fff; --paper-2: #ebebeb; --ink: #000; --muted: #646464; --toll: #3a40ad; --eg: #3f97dd; --szurke: #9a9caa; --piros: #d5362f; --filc: #1b1d21; } }
+.rajz { display: inline-block; position: relative; }
+.rajz i { position: absolute; inset: 0; -webkit-mask: var(--m) var(--mp, 0 0) / var(--mm, 100% 100%) no-repeat; mask: var(--m) var(--mp, 0 0) / var(--mm, 100% 100%) no-repeat; } /* --mp, --mm: hely és méret a közös lapon (lap.html) */
+.rajz .k { background: var(--toll); } .rajz .s { background: var(--szurke); } .rajz .v { background: var(--eg); } .rajz .p { background: var(--piros); } .rajz .f { background: var(--filc); }
+/* írás: fehér; aláhúzás, karikázás: kék */
+.iras .rajz .k, .irt .k, .nyelv .rajz .k, .feliratkozas button .rajz .k { background: var(--filc); }
+/* évszámok: rózsaszín */
+dt .iras .rajz .k, .year .iras .rajz .k, .evtart .irt .k, .evtart .gondolat .f { background: var(--piros); }
+.cv-list dt, .pubs .year { color: var(--piros); }
+.alahuz .f, .karika .f, .karika .k, .nyelv .rajz .f, .feliratkozas button .rajz .f { background: var(--toll); }
+/* leírt szó: --u = a lap egy egysége; minden szó ugyanabban a léptékben, az alapvonalon */
+.iras { --u: .0082em; display: inline-block; max-width: 100%; line-height: 0; white-space: nowrap; }
+.iras .rajz, .irt { width: calc(var(--w) * var(--u) * var(--lep, 1)); height: calc(var(--h) * var(--u) * var(--lep, 1)); } /* --lep: a második lapon kicsit nagyobb az írás */
+.iras .rajz { max-width: 100%; height: auto; aspect-ratio: var(--w) / var(--h); vertical-align: calc(var(--h) * var(--u) * var(--lep, 1) * var(--le, 0) * -1); }
+h1 .iras { --u: .0078em; }
+h2 .iras { --u: .0145em; }
+.card h3 .iras { --u: .0118em; margin-top: .3rem; } .card:hover h3 .iras, .card:focus-visible h3 .iras { transform: skewX(-9deg); }
+.lejatszas { display: inline-flex; align-items: center; gap: .7rem; } .lejatszas .ikon { width: 3.4rem; height: auto; aspect-ratio: var(--w) / var(--h); } .lejatszas .iras { --u: .0145em; }
+
+/* keret a képek körül: a kép pontosan a rajzolt téglalap belsejéhez vágva (a vonal közepéig), a vonal fölötte.
+   A --belso alakok magából a rajzolt vonalból számolva (a vonal közepéig; a nyitott sarkok a legrövidebb helyen, egyenesen zárva); a fájl végén, keretenként. */
+.keretes { position: relative; display: block; transition: rotate .15s; }
+.keretes > img, .keretes > .cover-empty { width: 100%; object-fit: cover; -webkit-mask: var(--belso) 0 0 / 100% 100% no-repeat; mask: var(--belso) 0 0 / 100% 100% no-repeat; }
+.keret { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.grid { gap: 2.75rem 2.25rem; } .work-grid { gap: 3rem 2.25rem; } .gallery { gap: 2.5rem 2rem; }
+.gallery.sorok, .gallery.sorok.fotosor { gap: 2.75rem 1.5rem; }
+.gallery.sorok.koncert-galeria { row-gap: 2.75rem; }
+.card h3, .work-grid .card h3 { margin-top: .9rem; }
+figcaption { padding-top: .75rem; }
+.page-head + .gallery, .page-head + .lapozo { margin-top: 2.5rem; }
+.card:hover .keretes, .nagyit.keretes:hover { rotate: -1deg; }
+
+.about-side figure { width: 100%; max-width: 24rem; }
+
+/* szétszórt firkák */
+body { position: relative; overflow-x: clip; }
+.firkak { position: absolute; inset: 0; width: min(100%, 80rem); margin-inline: auto; pointer-events: none; z-index: 0; }
+.jegyes { position: relative; }
+.jegy { position: absolute; width: var(--sz); left: var(--x); top: var(--y); height: auto; aspect-ratio: var(--w) / var(--h); pointer-events: none; z-index: 0; }
+/* keskenyebb ablakban a firka beljebb húzódik, hogy ne lógjon ki a képernyőről */
+.firka { position: absolute; width: var(--sz); left: min(var(--b), 100% - var(--sz) - 1rem); top: var(--t); height: auto; aspect-ratio: var(--w) / var(--h); }
+
+/* fejléc */
+.site-nav ul { gap: .6rem 1.6rem; }
+.site-nav li { display: flex; align-items: center; gap: 1.4rem; margin-left: var(--g); }
+.site-nav a { position: relative; display: block; translate: 0 calc(var(--dy) * 1.8 - .7rem); rotate: var(--r); }
+.site-nav .iras { --u: calc(.0078rem * var(--s)); }
+.kozte { flex: none; height: auto; aspect-ratio: var(--w) / var(--h); margin-block: -1rem; translate: 0 var(--fy); } .kozte.rozsa i { background: var(--piros); } .kozte.kek i { background: var(--toll); }
+.alahuz { position: absolute; left: -4%; top: calc(100% + .15rem); width: 108%; height: .35rem; opacity: 0; }
+a:hover > .alahuz, a:focus-visible > .alahuz { opacity: 1; }
+.karika { position: absolute; left: -1rem; top: -.65rem; width: calc(100% + 2rem); height: calc(100% + 1.3rem); }
+.nyelv { display: block; align-self: center; line-height: 0; }
+.nyelv .rajz { width: calc(var(--w) * .0072rem); height: calc(var(--h) * .0072rem); margin-block: -.4rem; }
+.nyelv::before, .nyelv::after { display: none; }
+.vissza { display: block; line-height: 0; padding: 1rem 1.25rem; margin: -1rem -1.25rem; } .vissza .rajz { width: 2.6rem; height: auto; aspect-ratio: var(--w) / var(--h); margin-block: -.3rem; }
+.fejsor { align-items: center; padding-block: 1.3rem; }
+
+/* nyitóoldal */
+.nyito-nev { margin: 0; } .nyito-nev .iras { --u: .0085em; }
+.nyito-alahuz { position: relative; width: min(34rem, 100%); } .nyito-virag { position: absolute; left: 98.5%; bottom: 100%; width: 1.7rem; height: auto; aspect-ratio: var(--w) / var(--h); rotate: -8deg; translate: 0 .9rem; }
+.nyito-vonal { display: block; width: min(34rem, 100%); height: auto; aspect-ratio: var(--w) / var(--h); margin: .75rem 0 2.75rem -.5rem; }
+.nyito-menu ul { gap: 1.6rem; }
+.nyito-menu li { align-items: center; gap: 1.1rem; }
+.nyito-menu a { position: relative; display: block; line-height: 0; }
+.nyito-menu a::before, .nyito-menu a::after { display: none; }
+.nyito-menu .iras { --u: .0056em; }
+.nyito-menu .pont { width: .75rem; height: auto; aspect-ratio: var(--w) / var(--h); }
+.nyito-menu .alahuz { height: .5rem; }
+
+/* évszámos sorok */
+.cv-list, .pubs { --evoszlop: 5.2em; --evkoz: 2.6em; }
+.cv .cv-list { --evoszlop: 11.4em; }
+.cv-list { row-gap: .8rem; }
+.evtart > span[aria-hidden] { display: inline-flex; align-items: center; gap: .3em; line-height: 0; }
+.evtart, .cv-list dt .iras, .pubs .year .iras { --u: .0108em; }
+.gondolat { width: .8em; height: .16em; }
+h2 { margin-bottom: 1.5rem; }
+
+/* feliratkozás */
+.feliratkozas label { gap: .5rem; } .feliratkozas label .iras { --u: .009rem; }
+.feliratkozas .mezo { position: relative; display: block; }
+.feliratkozas .mezo .rajz { position: absolute; inset: -.2rem -.4rem; width: calc(100% + .8rem); height: calc(100% + .4rem); pointer-events: none; }
+.feliratkozas input { border: 0; background: none; padding: .6rem .8rem; }
+.feliratkozas button { border: 0; padding: .25rem 0; margin-top: 1rem; margin-left: -.5rem; }
+.feliratkozas button .rajz { width: calc(var(--w) * .0105rem); height: auto; aspect-ratio: var(--w) / var(--h); }
+.feliratkozas button::before, .feliratkozas button::after { display: none; }
+
+/* lapozó */
+.lapozo-gomb .rajz { width: 2.6rem; height: auto; aspect-ratio: var(--w) / var(--h); } .tukor { scale: -1 1; }
+
+@media (max-width: 79.9rem) { .firka:not(.mob), .jegy:not(.mob) { display: none; } }
+@media (max-width: 79.9rem) { .feliratkozas .jegy { left: auto; right: 0; } }
+@media (max-width: 44rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .nyito-nev .iras { --u: .0077em; } .work-grid, .gallery { gap: 2rem 1.25rem; }
+  h2 .iras { --u: .0095em; }
+  .wrap { padding-inline: 1.5rem; }
+  .site-nav a { translate: 0 calc(var(--dy) * .6); } .site-nav ul { gap: 1.7rem .7rem; } .site-nav li { gap: .7rem; } .site-nav .iras { --u: calc(.0064rem * var(--s)); }
+  .fejsor { row-gap: 1.2rem; }
+  .karika { left: -.55rem; width: calc(100% + 1.1rem); top: -.5rem; height: calc(100% + 1rem); }
+  .nyito-virag { left: 91%; translate: 0 .2rem; }
+  .gallery.sorok > figure > figcaption { position: static; width: auto; max-width: none; } .gallery.sorok figcaption .credit { white-space: normal; }
+  .jegy.mob { scale: .72; transform-origin: 0 0; left: min(var(--mx), 100% + 1rem - var(--sz) * .72); top: var(--my); }
+  .firka.mob { scale: var(--ms, .72); transform-origin: 0 0; left: min(var(--mb), 100% - var(--sz) * var(--ms, .72) - 1.4rem); top: var(--mt); }
+  body:has(.site-nav) .firka.mob { top: calc(var(--mt) + 2.8rem); } /* a menü itt két sor */
+}
+
+/* kurzor: alaphelyzetben a lógó kéz (a leghosszabb ujj hegye mutat), kattintható dolog fölött a karmos (a karom hegye mutat); szivárvány, fehér vonallal.
+   Az első sor azoknak a böngészőknek szól, amelyek az image-setet nem ismerik. JS-sel (main.js) a két kéz egymásba fordul: olyankor ez el van rejtve. */
+:root, :root :is(.lapozo-gomb:disabled, .nagykep figcaption) {
+  cursor: url("/kurzor/logo.png?v=5") 10 46, default;
+  cursor: -webkit-image-set(url("/kurzor/logo.png?v=5") 1x, url("/kurzor/logo-2x.png?v=5") 2x) 10 46, default;
+  cursor: image-set(url("/kurzor/logo.png?v=5") 1x, url("/kurzor/logo-2x.png?v=5") 2x) 10 46, default;
+}
+:root :is(a[href], button:not(:disabled), summary, .konyv .level, .nagykep figure, .nagykep img) {
+  cursor: url("/kurzor/karmos.png?v=5") 2 3, pointer;
+  cursor: -webkit-image-set(url("/kurzor/karmos.png?v=5") 1x, url("/kurzor/karmos-2x.png?v=5") 2x) 2 3, pointer;
+  cursor: image-set(url("/kurzor/karmos.png?v=5") 1x, url("/kurzor/karmos-2x.png?v=5") 2x) 2 3, pointer;
+}
+/* az átforduló kéz: 31 képkocka egymás mellett (assets/kurzor/atvaltozas.png), a mutató hegy a négyzet közepén */
+html.kezes, html.kezes :not(input, iframe) { cursor: none !important; }
+.kez { position: fixed; left: -56px; top: -56px; width: 112px; height: 112px; background: 0 0 / 3472px 112px no-repeat; pointer-events: none; z-index: 2147483647; will-change: transform; }
+.kez[hidden] { display: none; }
+/* a néha beúszó, elkapható firka (main.js) */
+.rajz.uszo { position: fixed; left: 0; top: 0; height: auto; aspect-ratio: var(--w) / var(--h); z-index: 9000; cursor: url("/kurzor/karmos.png?v=5") 2 3, pointer; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.uszo b { position: absolute; inset: 0; background: var(--m) 0 0 / 100% 100% no-repeat; }
+.allat b { background-size: calc(var(--n) * 100%) 100%; image-rendering: pixelated; }
+.uszo::after { content: ""; position: absolute; inset: -.9rem; }
+/* a juhász furulyájából hangjegyek, a boszorkány seprűjéből szikrák szállnak */
+.szallo { position: fixed; top: 0; left: 0; z-index: 9000; pointer-events: none; } .hang { width: 15px; height: 20px; fill: #fff; } .szikra { width: 5px; height: 5px; background: #ecce78; } .rog { background: #966c46; }
+/* a cinke néha torkaszakadtából kiabál */
+.orditas { display: flex; align-items: flex-end; gap: .06em; font: 400 100px/.8 var(--pixel); color: #fff; text-shadow: 3px 0 #000, -3px 0 #000, 0 3px #000, 0 -3px #000; }
+.orditas.balra { flex-direction: row-reverse; } .orditas i { font-style: normal; } .orditas i:nth-child(1) { font-size: .2em; } .orditas i:nth-child(2) { font-size: .3em; } .orditas i:nth-child(3) { font-size: .44em; } .orditas i:nth-child(4) { font-size: .62em; } .orditas i:nth-child(5) { font-size: .84em; } .orditas i:nth-child(6) { font-size: 1.1em; }
+/* a kukkoló: --p egy képpontja (40 x 42 képpont); fejjel lefelé áll, a tíz mozdulata egy képen van, a pupillái külön mozognak */
+.kukkolo { --p: 2.5px; position: fixed; top: 0; left: 0; width: calc(40 * var(--p)); z-index: 9000; pointer-events: none; }
+.kuk-test { position: relative; height: calc(42 * var(--p)); rotate: 180deg; background: var(--m) 0 0 / 1000% 100% no-repeat; image-rendering: pixelated; pointer-events: auto; cursor: url("/kurzor/karmos.png?v=5") 2 3, pointer; touch-action: none; }
+.kuk-szem { position: absolute; top: calc(10 * var(--p)); left: calc(7 * var(--p)); width: var(--p); height: calc(4 * var(--p)); background: #000; }
+.kuk-szem + .kuk-szem { left: calc(32 * var(--p)); }
+/* „mmm...” kockákból, a szája mellett, betűnként jön elő */
+.kuk-szo { position: absolute; left: calc(100% - 1 * var(--p)); top: calc(15 * var(--p)); width: calc(32 * var(--p)); overflow: visible; fill: #fff; }
+.kuk-szo path { visibility: hidden; } .kuk-szo path.ki { visibility: visible; } .kukkolo.bal .kuk-szo { left: auto; right: calc(100% - 1 * var(--p)); }
+.kuk-puff { position: absolute; left: 50%; top: 0; width: calc(50 * var(--p)); height: calc(50 * var(--p)); margin: calc(-25 * var(--p)) 0 0 calc(-25 * var(--p)); opacity: 0; background: var(--m) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; }
+.kukkolo.puff .kuk-test { visibility: hidden; } .kukkolo.puff .kuk-szo { display: none; } .kukkolo.puff .kuk-puff { opacity: 1; }
+@media (max-width: 44rem) { .kukkolo { --p: 2px; } }
+@media print { .kez, .uszo, .szallo, .kukkolo { display: none; } }
+
+/* levegő: a kéz és a szedés közt mindig marad üres hely, és a tételek, szakaszok is távol állnak egymástól */
+:root { --fej: clamp(3rem, 7vw, 5.5rem); --szakasz: clamp(3.5rem, 7vw, 6rem); --sor: 1.15rem; }
+/* a kézírásos alcím mérete a szövegéhez igazodik, csak a gépelt alcím pixeles és nagyobb */
+h2:has(.iras), h3:has(.iras) { font-size: var(--t-body); }
+h3, .dolt { line-height: 1.5; } .meta, figcaption, .date { line-height: 1.7; }
+h2 { margin-bottom: 2.25rem; } h2:not(:first-child), .cv h2 { margin-top: 5rem; }
+.page-head { padding-bottom: 1.5rem; }
+.pubs { margin-bottom: 5rem; } .pubs li { row-gap: .4rem; } .pubs .meta { margin-top: .35rem; }
+.cv-list dt .iras, .pubs .year .iras, .evtart { position: relative; top: .3rem; }
+.cv-list { row-gap: 1.5rem; margin-bottom: 2.5rem; }
+.facts { gap: .7rem 2.25rem; margin-bottom: 2.75rem; }
+.kicker { margin-bottom: 1.75rem; } .release h1, .page-head h1:not(:has(.iras)) { margin-bottom: 2rem; }
+.embed { margin-bottom: 2.75rem; } .tracks { margin-bottom: 2.75rem; } .tracks li { margin-bottom: .6em; }
+.prose p, .prose ul, .prose ol, .prose blockquote { margin-bottom: 1.5em; }
+.links { row-gap: 1.1rem; column-gap: 2.25rem; }
+/* a munkákhoz vezető linkek (Bandcamp, Discogs, PDF, Megnyitás, Behance): folyó szöveg méretben, fehéren, mindig ott a kézzel húzott vonal alattuk, hogy linknek látsszanak */
+.links .btn { font-size: var(--t-body); line-height: 1.5; color: var(--ink); padding-bottom: .3em; background: url("/kurzor/alahuz.png") 0 100% / 100% .3em no-repeat; }
+.links .btn:hover, .links .btn:focus-visible { color: var(--piros); }
+.feliratkozas { gap: 1.75rem; } .feliratkozas-adat { margin-top: 1rem; }
+figcaption { padding-top: 1.1rem; }
+.agencia { align-items: flex-end; gap: 3rem 5rem; flex-wrap: wrap; } .agencia h2 { margin: 0; } .pecset { width: min(21rem, 78vw); height: auto; }
+@media (min-width: 44.01rem) {
+  .release { gap: 3rem 6rem; } .grid { gap: 4.5rem 3.25rem; } .work-grid { gap: 4.5rem 3.5rem; } .gallery { gap: 4rem 3rem; }
+  .gallery.sorok, .gallery.sorok.fotosor, .gallery.sorok.koncert-galeria { gap: 4rem 2.25rem; }
+  .card h3, .work-grid .card h3 { margin-top: 1.5rem; }
+}
+@media (max-width: 44rem) { .pubs { --evkoz: 1.6em; } .cv .cv-list dd { margin: .5rem 0 1.5rem; } h2:not(:first-child), .cv h2 { margin-top: 3.5rem; } .grid, .work-grid, .gallery { row-gap: 2.75rem; } }
+
+/* a vékony keretek is fehérek */
+.keret .k { background: var(--filc); }
+
+/* a keretek belseje */
+.keretes:has(> .keret-k1) > img, .keretes:has(> .keret-k1) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M791 12L829 12L848 23L873 59L889 92L887 97L867 106L865 110L893 225L916 364L954 546L974 665L992 821L991 868L988 888L983 903L973 914L944 934L901 947L859 953L650 967L483 988L440 990L373 989L298 980L236 966L128 941L107 930L100 919L101 906L116 899L117 896L109 847L98 706L88 643L74 517L63 465L51 379L44 345L27 285L16 221L10 87L12 74L18 70L32 67L127 62L209 48L237 41L329 31L392 20L473 16L545 21L649 21L754 16Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k2) > img, .keretes:has(> .keret-k2) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M275 8L412 8L476 11L573 23L614 31L726 79L758 100L839 145L854 157L863 171L879 218L904 325L918 436L936 554L940 598L974 752L986 822L986 902L980 925L965 947L950 959L922 971L890 979L804 989L717 989L347 975L244 975L111 966L89 961L77 952L75 944L75 834L60 689L60 622L64 576L61 388L50 284L42 240L13 143L10 120L11 101L16 87L24 75L53 63L80 56L114 45L133 35L173 23L228 14Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k3) > img, .keretes:has(> .keret-k3) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M649 10L667 10L741 18L755 22L844 86L856 115L898 319L957 569L976 696L988 785L991 857L989 906L983 929L973 942L904 965L847 976L814 977L780 982L749 981L692 984L564 983L490 989L375 989L323 983L274 972L149 956L91 943L68 932L48 916L40 904L27 870L22 847L25 793L46 617L51 548L53 345L48 292L10 124L12 91L16 84L22 80L38 77L82 60L97 57L208 56L313 59L364 56L391 57L494 44L620 14Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k4) > img, .keretes:has(> .keret-k4) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M362 9L468 13L544 20L620 34L686 53L726 65L802 99L869 137L910 157L968 177L985 190L990 204L993 242L988 290L958 513L948 625L951 638L966 636L970 642L974 692L973 736L960 834L943 930L932 972L928 978L920 980L806 989L774 991L651 990L583 991L517 983L460 974L400 958L337 947L212 932L175 922L145 911L116 892L94 868L49 790L23 731L14 696L10 667L8 609L13 551L34 409L47 282L44 240L46 198L44 103L37 61L37 33L40 13L168 14L252 10L340 12Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k5) > img, .keretes:has(> .keret-k5) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M113 12L176 12L381 20L509 20L603 27L658 34L742 50L840 76L888 96L920 115L937 131L959 170L972 220L979 282L987 396L987 439L982 509L964 664L961 722L957 746L952 806L946 848L940 868L942 882L937 911L931 924L924 957L918 959L885 956L842 957L776 963L627 981L512 987L487 986L454 988L385 986L363 988L252 985L181 986L164 984L120 974L88 952L78 937L69 913L58 866L52 814L49 761L51 607L48 556L48 493L42 403L31 315L30 223L24 169L18 141L13 92L22 61L40 38L74 19Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k6) > img, .keretes:has(> .keret-k6) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M252 10L326 13L469 33L552 41L793 81L910 109L946 126L961 137L967 145L973 159L980 189L984 238L983 280L973 455L963 580L945 755L925 905L927 970L924 972L814 988L742 991L659 987L534 965L246 882L170 866L63 824L48 811L22 802L13 795L7 768L8 739L21 622L59 413L86 249L113 123L123 96L134 74L143 60L164 41L202 20Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k7) > img, .keretes:has(> .keret-k7) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M126 10L211 13L286 19L384 35L573 57L641 59L779 56L821 53L878 54L900 59L913 73L930 107L959 181L979 258L986 309L990 373L990 476L988 515L978 611L947 807L944 864L940 879L939 929L874 958L853 965L809 977L726 990L678 990L600 984L447 966L268 949L122 926L85 916L77 908L58 901L45 892L35 881L17 849L11 810L10 729L21 597L44 393L57 307L72 166L72 131L79 71L86 32L93 19L102 12Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k8) > img, .keretes:has(> .keret-k8) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M420 61L498 62L588 70L718 92L769 105L892 124L959 132L971 136L982 151L986 162L988 222L986 251L990 403L987 476L977 579L974 597L964 716L947 857L944 928L926 988L921 990L827 981L705 981L596 974L547 971L459 960L74 897L59 890L48 875L27 830L14 794L11 760L18 699L35 636L63 560L90 455L106 380L112 317L112 272L110 218L103 140L103 106L158 104L164 101L170 93L183 84L216 77L330 66Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k9) > img, .keretes:has(> .keret-k9) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M273 13L310 13L332 15L435 31L572 48L668 49L776 35L825 34L874 43L912 72L922 85L926 103L924 197L937 318L940 420L933 635L921 826L922 908L919 930L915 933L869 931L785 936L659 954L427 981L340 987L285 986L252 989L161 983L95 972L83 963L60 949L43 934L35 920L29 899L25 868L18 744L19 578L14 464L19 381L20 299L12 205L12 144L17 99L28 62L36 44L40 37L51 31L77 25L101 24L169 26Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-k10) > img, .keretes:has(> .keret-k10) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M739 14L814 14L861 19L903 33L965 45L969 49L973 59L964 142L986 246L988 285L985 358L980 399L980 447L985 493L989 586L989 671L979 835L980 928L969 937L958 951L915 963L873 964L748 957L672 960L630 958L582 964L562 964L538 969L402 978L369 984L285 990L154 979L133 971L101 948L91 937L80 918L64 879L41 769L34 721L33 607L31 570L32 429L27 383L21 285L12 196L13 145L18 115L28 78L55 32L66 26L80 22L150 25L218 18L274 15L325 21L512 24L609 19L641 15Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f1) > img, .keretes:has(> .keret-f1) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M272 23L305 23L320 27L404 26L527 31L678 45L737 53L796 65L841 83L865 102L889 141L908 193L925 258L955 472L960 526L961 584L964 600L961 683L966 703L968 726L968 759L965 775L950 829L923 882L886 931L871 946L851 955L826 958L798 956L760 959L720 971L691 979L664 983L607 982L541 974L354 962L243 945L201 940L172 939L128 925L105 908L73 868L50 825L36 789L33 766L34 736L57 589L67 502L71 409L71 340L76 266L87 200L117 54L130 41L153 42L206 29Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f2) > img, .keretes:has(> .keret-f2) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M129 30L154 31L207 37L332 60L424 73L587 90L708 108L920 129L936 133L955 142L955 151L937 244L929 336L914 399L876 511L828 636L795 739L755 836L743 866L740 867L697 858L674 871L650 875L564 881L322 906L248 904L215 900L181 891L139 872L107 843L81 799L66 762L58 731L48 674L39 596L38 506L46 422L79 255L94 165L100 57L103 50L108 45Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f3) > img, .keretes:has(> .keret-f3) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M762 15L791 16L831 25L874 48L905 70L929 91L950 114L965 141L976 183L982 276L980 290L981 341L979 428L976 449L978 468L970 552L971 574L960 685L946 748L925 816L911 850L889 933L880 948L871 955L834 970L802 979L730 987L649 985L410 962L300 960L275 963L213 970L148 982L134 981L81 928L61 913L40 665L36 555L36 462L41 371L49 320L57 283L85 205L107 176L125 164L144 158L182 150L290 136L354 122L582 57L645 42L729 27L746 17Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f4) > img, .keretes:has(> .keret-f4) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M133 27L179 36L269 38L450 54L615 61L748 76L817 89L878 108L916 126L941 144L950 154L957 166L968 191L975 234L976 280L968 337L953 393L900 548L875 650L857 738L855 861L851 889L836 928L819 943L806 949L762 961L686 968L617 981L587 979L572 973L564 966L560 959L560 941L557 938L370 921L330 916L265 902L203 885L152 867L115 847L91 831L77 816L59 786L37 726L29 676L28 623L36 570L60 456L101 314L120 236L125 199L126 155L124 129L113 104L135 84L117 50Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f5) > img, .keretes:has(> .keret-f5) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M479 36L569 38L663 46L743 58L755 58L832 72L882 85L921 99L942 109L952 119L950 161L968 203L975 251L972 301L964 356L918 554L900 673L883 752L855 842L829 904L814 932L803 947L790 954L769 960L742 962L696 959L604 943L510 943L376 949L225 944L158 940L134 934L115 926L97 916L73 892L53 857L36 802L26 726L25 683L31 572L40 456L59 297L64 242L64 203L60 176L55 159L43 136L42 128L68 98L84 99L134 94L147 87L169 80L250 61L322 48L408 39Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f6) > img, .keretes:has(> .keret-f6) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M442 32L543 35L646 43L752 45L794 52L835 64L857 75L888 96L916 121L927 133L943 154L960 186L972 242L977 321L978 406L971 539L958 635L937 761L909 896L832 869L798 888L742 900L618 908L557 909L526 907L477 896L461 896L445 910L424 917L346 914L246 893L184 875L154 862L129 849L103 829L83 809L63 784L40 739L31 710L25 674L23 614L34 531L55 437L113 210L116 181L107 79L111 66L118 62L169 53L290 39Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f7) > img, .keretes:has(> .keret-f7) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M521 25L605 24L762 33L857 46L877 52L890 59L899 72L905 90L920 159L944 229L956 279L965 342L971 420L971 456L965 512L948 606L915 733L900 805L890 835L881 851L898 948L864 961L835 968L788 974L746 975L654 967L518 946L373 922L272 913L171 913L97 923L90 921L83 899L74 857L65 728L51 658L36 559L29 483L28 415L33 327L59 146L64 126L76 110L95 96L141 71L184 54L210 47L274 37Z'/%3E%3C/svg%3E"); }
+.keretes:has(> .keret-f8) > img, .keretes:has(> .keret-f8) > .cover-empty { --belso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M168 24L209 24L287 34L356 47L552 91L620 103L705 112L879 117L909 122L912 124L923 158L942 179L960 213L969 240L976 291L973 368L966 433L928 631L915 725L911 802L911 871L915 942L860 965L809 972L722 974L377 946L240 925L188 912L137 891L49 918L42 918L40 902L36 805L32 611L23 486L23 399L26 338L44 162L60 103L82 63L96 48L120 35L141 28Z'/%3E%3C/svg%3E"); }

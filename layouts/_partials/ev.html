@@ -1,0 +1,8 @@
+{{- /* Évszám vagy évtartomány (2021–2023, 2023–) kézírással, a kötőjel is rajzolt vonal. Bemenet: az év szövege.
+     Ahol sok évszám van (Zene, Szöveg, CV), egy közös lapról jönnek (lap.html), máshol külön fájlból. */ -}}
+{{- $t := . | string -}}
+{{- $lap := cond (in (slice "/zene" "/kutatas" "/rolam") page.Path) "evek" "" -}}
+{{- with findRESubmatch `^(\d{4})\s*–\s*(\d{4})?$` $t 1 -}}
+{{- $m := index . 0 -}}
+<span class="evtart"><span class="visually-hidden">{{ $t }}</span><span aria-hidden="true">{{ partial "rajz.html" (dict "n" (index $m 1) "class" "irt" "lap" $lap) }}{{ partial "rajz.html" (dict "n" "v1" "class" "gondolat") }}{{ with index $m 2 }}{{ partial "rajz.html" (dict "n" . "class" "irt" "lap" $lap) }}{{ end }}</span></span>
+{{- else -}}{{ partial "kezi.html" (dict "t" $t "lap" $lap) }}{{- end -}}

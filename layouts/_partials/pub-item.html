@@ -5,8 +5,11 @@
 {{- $bits := slice }}
 {{- with partial "loc.html" (dict "m" .Params "k" "hol") }}{{ $bits = $bits | append . }}{{ end }}
 {{- with partial "loc.html" (dict "m" .Params "k" "szerzotarsak") }}{{ $bits = $bits | append (printf "%s: %s" (partial "loc.html" (dict "m" $p.Params "k" "szerzotars_cimke") | default (T "coauthor")) .) }}{{ end }}
-<li>
-  <span class="year">{{ .Date.Year }}</span>
+{{- /* a síró Máriáról szóló tanulmány mellett a könnyező arc, lejjebb egy toboz */}}
+{{- $jegy := index (dict "boutsian-mary-2019" (dict "n" "arc" "x" 41 "y" .5 "w" 7.5) "praznik-forditas-2022" (dict "n" "pikkely1" "x" 56 "y" 3 "w" 5 "r" -8)) .File.ContentBaseName }}
+<li{{ if $jegy }} class="jegyes"{{ end }}>
+  {{- with $jegy }}{{ partial "jegy.html" . }}{{ end }}
+  <span class="year">{{ partial "ev.html" .Date.Year }}</span>
   <div>
     <p class="title">
       {{- if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}

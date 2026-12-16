@@ -5,7 +5,7 @@
   <div class="wrap">
     <h2 class="visually-hidden">{{ T "releases" }}</h2>
     <div class="grid">
-      {{- range .Pages.ByDate.Reverse }}{{ partial "release-card.html" . }}{{ end }}
+      {{- range $i, $p := .Pages.ByDate.Reverse }}{{ partial "release-card.html" (dict "p" $p "i" $i) }}{{ end }}
     </div>
   </div>
 </section>
@@ -18,14 +18,9 @@
 {{- with .Params.agencia }}
 <section class="section" id="agencia-kollektiva">
   <div class="wrap agencia">
-    <div>
-      <h2>Ágencia Kollektíva</h2>
-      {{- with .leiras }}<p class="label-motto">{{ . }}</p>{{ end }}
-    </div>
-    {{- /* a kiadó színes banánlogója, viszonylag nagyban, a név mellett */}}
-    {{- with resources.Get "images/agencia/banan-szines.png" }}{{ with .Resize "560x png" }}
-    <img class="agencia-banan" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
-    {{- end }}{{ end }}
+    {{- /* a kiadó pecsétje (banán és név) fehérben; a név a felolvasóknak is megvan */}}
+    <h2>{{ with resources.Get "images/agencia/pecset-feher.png" }}<img class="pecset" src="{{ (.Process "webp q90").RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Ágencia Kollektíva" loading="lazy">{{ end }}</h2>
+    {{- with .leiras }}<p class="label-motto">{{ . }}</p>{{ end }}
   </div>
 </section>
 {{- end }}

@@ -14,7 +14,7 @@
 {{- $sorok := and $allo $fekvo (lt (mul $feliratos 2) (len .)) }}
 <div class="gallery{{ if $sorok }} sorok{{ end }}">
   {{- $kesz := false }}
-  {{- range . }}
+  {{- range $i, $_ := . }}
   {{- if in .kep "/instax/" }}
     {{- if not $kesz }}{{ $kesz = true }}
   <figure class="instax-sor">
@@ -33,7 +33,7 @@
   {{- $alt := partial "loc.html" (dict "m" . "k" "alt") }}
   {{- $fel := partial "loc.html" (dict "m" . "k" "felirat") }}
   {{- $ar := "" }}{{ if $sorok }}{{ with resources.Get (strings.TrimPrefix "/" .kep) }}{{ $ar = printf "%.3f" (div (float .Width) .Height) }}{{ end }}{{ end }}
-  {{ partial "figure.html" (dict "kep" .kep "alt" $alt "felirat" $fel "credit" (partial "loc.html" (dict "m" . "k" "credit")) "ar" $ar "sizes" (cond $sorok "(min-width: 74rem) 30rem, (min-width: 40rem) 50vw, 92vw" "")) }}
+  {{ partial "figure.html" (dict "kep" .kep "alt" $alt "felirat" $fel "credit" (partial "loc.html" (dict "m" . "k" "credit")) "ar" $ar "i" $i "sizes" (cond (ne $ar "") (printf "(min-width: 74rem) %.0frem, (min-width: 40rem) %.0fvw, 92vw" (mul 24 (float ($ar | default 1))) (mul 30 (float ($ar | default 1)))) "")) }}
   {{- end }}
   {{- end }}
 </div>

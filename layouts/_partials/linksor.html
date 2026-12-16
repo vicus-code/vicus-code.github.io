@@ -1,23 +1,22 @@
-{{- /* A profilok és linkek (data/linkek.yaml) egymás alatt, mindegyik előtt a logója (Linkek oldal).
-     A Bandcamp-oldalak (minden bandcamp.com link) a lista végén, egy „Bandcamp” sor alatt, beljebb húzva, logó nélkül állnak; a Bandcamp-logó csak egyszer van.
-     A logót a link címéből választja: assets/ikonok/<név>.svg (fehér, a betűszínnel).
+{{- /* A profilok (data/linkek.yaml) a saját színes logójukkal, egymás mellett, név nélkül (Linkek oldal); a név a felolvasóknak és rámutatáskor (title) megvan.
+     A Bandcamp-oldalak közül itt csak az Ágencia Kollektíváé szerepel, a Bandcamp logójával; a zenekaroké a lemezek oldalain van.
+     A logót a link címéből választja: assets/ikonok/<név>.svg. A Subvert és az Academia logója eredetileg is egyszínű, ezek fehérek.
      Az Instagram, YouTube, Bandcamp, Behance és Academia logó a Simple Icons gyűjteményből (CC0), a Subverté a subvert.fm-ről. */ -}}
-{{- $ikonok := slice (dict "k" "instagram" "f" "instagram.svg") (dict "k" "subvert" "f" "subvert.svg") (dict "k" "youtube" "f" "youtube.svg") (dict "k" "behance" "f" "behance.svg") (dict "k" "academia" "f" "academia.svg") }}
+{{- $ikonok := slice
+  (dict "k" "instagram.com" "f" "instagram.svg" "sz" "#e1306c" "atm" true)
+  (dict "k" "agenciakollektiva.bandcamp.com" "f" "bandcamp.svg" "sz" "#1da0c3" "n" "Bandcamp – Ágencia Kollektíva")
+  (dict "k" "subvert.fm" "f" "subvert.svg" "sz" "#fff")
+  (dict "k" "youtube.com" "f" "youtube.svg" "sz" "#ff0000" "hatter" true)
+  (dict "k" "behance.net" "f" "behance.svg" "sz" "#1769ff")
+  (dict "k" "academia.edu" "f" "academia.svg" "sz" "#fff") }}
 {{- with hugo.Data.linkek }}
-{{- $bc := slice }}{{ range . }}{{ if strings.Contains .url "bandcamp.com" }}{{ $bc = $bc | append . }}{{ end }}{{ end }}
 <ul class="linksor">
-  {{- range $l := . }}{{ if not (strings.Contains $l.url "bandcamp.com") }}
-  {{- $ikon := "" }}{{ range $ikonok }}{{ if and (not $ikon) (strings.Contains $l.url .k) }}{{ $ikon = .f }}{{ end }}{{ end }}
-  <li><a href="{{ $l.url }}" rel="me">{{ partial "linksor-ikon.html" $ikon }}<span>{{ partial "loc.html" (dict "m" $l "k" "nev") }}</span></a></li>
-  {{- end }}{{ end }}
-  {{- with $bc }}
-  <li><span class="linksor-cim">{{ partial "linksor-ikon.html" "bandcamp.svg" }}<span>Bandcamp</span></span>
-    <ul class="linksor-al">
-      {{- range . }}
-      <li><a href="{{ .url }}" rel="me"><span>{{ partial "loc.html" (dict "m" . "k" "nev") }}</span></a></li>
-      {{- end }}
-    </ul>
-  </li>
-  {{- end }}
+  {{- range $l := . }}{{ range $ikonok }}{{ if strings.Contains $l.url .k }}
+  {{- $svg := partial "linksor-ikon.html" .f }}
+  {{- if .atm }}{{ $svg = replaceRE `fill="currentColor"` `fill="url(#ig)"` (string $svg) }}{{ $svg = replaceRE `(<svg[^>]*>)` `$1<defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs>` $svg }}{{ end }}
+  {{- if .hatter }}{{ $svg = replaceRE `(<svg[^>]*>)` `$1<path d="M9 8h7.2v8H9z" fill="#fff"/>` (string $svg) }}{{ end }}
+  {{- $nev := .n | default (partial "loc.html" (dict "m" $l "k" "nev")) }}
+  <li><a href="{{ $l.url }}" rel="me" title="{{ $nev }}" style="color:{{ .sz | safeCSS }}">{{ $svg | safeHTML }}<span class="visually-hidden">{{ $nev }}</span></a></li>
+  {{- end }}{{ end }}{{ end }}
 </ul>
 {{- end }}

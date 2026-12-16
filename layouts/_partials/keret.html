@@ -1,0 +1,10 @@
+{{- /* Kézzel rajzolt téglalap egy kép köré; a képet a main.css a keret belsejéhez vágja (.keretes, --belso). A 18 keretből a kép arányához közeliek közül, sorban választ, hogy egymás mellett ne legyen két egyforma.
+     Bemenet: dict "i" (sorszám), "ar" (szélesség/magasság, alapból 1), "vekony" (true: csak a vékony, kék keretek, hogy a munkákból ne takarjon). */ -}}
+{{- $ar := float (.ar | default 1) -}}
+{{- $negyzet := slice "f1" "k9" "f4" "k1" "f3" "k6" "f8" "k7" "f5" "k3" "f6" "k4" -}}
+{{- $allo := slice "f2" "k2" "f7" "k5" "f1" "k8" -}}
+{{- if .vekony }}{{ $negyzet = slice "k1" "k7" "k9" "k6" "k3" "k4" }}{{ end -}}
+{{- $fekvo := slice "f6" "k10" "f8" "k4" "f5" "k9" -}}
+{{- if .vekony }}{{ $allo = slice "k5" "k2" "k8" }}{{ $fekvo = slice "k10" "k6" "k9" "k4" }}{{ end -}}
+{{- $l := $negyzet -}}{{ if lt $ar .88 }}{{ $l = $allo }}{{ else if gt $ar 1.14 }}{{ $l = $fekvo }}{{ end -}}
+{{- partial "rajz.html" (dict "n" (index $l (mod .i (len $l))) "class" (printf "keret keret-%s" (index $l (mod .i (len $l))))) -}}

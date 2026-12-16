@@ -1,12 +1,15 @@
 {{- /* Lemez a Zene oldal listájában: borító, cím, előadó és év (a típus, pl. EP, csak a lemez saját oldalán áll). */ -}}
+{{- $i := .i }}{{ with .p }}
 {{- $t := partial "loc.html" (dict "m" .Params "k" "title") }}
 <a class="card" href="{{ .RelPermalink }}">
+  <div class="keretes">
   {{- with .Params.borito_negyzet | default .Params.borito }}
-  {{ partial "img.html" (dict "src" . "alt" "" "class" "cover" "widths" (slice 400 700 1000) "sizes" "(min-width: 74rem) 17rem, (min-width: 40rem) 30vw, 92vw") }}
+  {{ partial "img.html" (dict "src" . "alt" "" "class" "cover" "widths" (slice 400 700 1000) "sizes" "(min-width: 74rem) 17rem, (min-width: 40rem) 30vw, 46vw") }}
   {{- else }}
   <div class="cover-empty" aria-hidden="true"></div>
-  {{- end }}
+  {{- end }}{{ partial "keret.html" (dict "i" $i) }}</div>
   {{- $cim := partial "md.html" $t }}
-  <h3 class="dolt" data-t="{{ $cim | plainify | htmlUnescape }}"><span>{{ if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}{{ $cim }}</span></h3>
+  <h3 class="dolt"><span>{{ if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}{{ $cim }}</span></h3>
   <p class="meta">{{ partial "md.html" (partial "loc.html" (dict "m" .Params "k" "eloado")) }} · {{ .Date.Year }}</p>
 </a>
+{{- end }}

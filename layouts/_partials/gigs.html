@@ -11,7 +11,7 @@
 {{- $rows := .rows }}
 <dl class="cv-list sajto koncertlista"{{ with .cimke }} aria-label="{{ . }}"{{ end }}>
   {{- range $y := $evek }}
-  <dt>{{ $y }}</dt>
+  <dt>{{ partial "ev.html" $y }}</dt>
   <dd>
     {{- range $r := $rows }}{{ if eq (time.AsTime .datum).Year $y }}
     {{- $ev := partial "loc.html" (dict "m" . "k" "esemeny") }}

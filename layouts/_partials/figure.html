@@ -3,10 +3,11 @@
      A kép link a nagy változatára (legfeljebb 2000 px széles): a main.js az oldalon nyitja meg nagyban, szkript nélkül magában nyílik. */ -}}
 {{- $nagy := "" }}
 {{- with resources.Get (strings.TrimPrefix "/" .kep) }}{{ $w := cond (gt .Width 2000) 2000 .Width }}{{ $nagy = (.Resize (printf "%dx webp q80" $w)).RelPermalink }}{{ end }}
+{{- $ka := 1.0 }}{{ with resources.Get (strings.TrimPrefix "/" .kep) }}{{ $ka = div (float .Width) .Height }}{{ end }}
 <figure{{ with .ar }} style="--ar: {{ . | safeCSS }}"{{ end }}>
-  {{ with $nagy }}<a class="nagyit" href="{{ . }}">{{ end }}
+  {{ with $nagy }}<a class="nagyit keretes" href="{{ . }}">{{ end }}
   {{- partial "img.html" (dict "src" .kep "alt" (.alt | default .felirat) "sizes" (.sizes | default "(min-width: 74rem) 22rem, (min-width: 40rem) 45vw, 92vw") "class" .class "loading" .loading) }}
-  {{- with $nagy }}</a>{{ end }}
+  {{- with $nagy }}{{ partial "keret.html" (dict "i" ($.i | default 0) "ar" $ka "vekony" true) }}</a>{{ end }}
   {{- if or .felirat .credit }}
   <figcaption>
     {{- with .felirat }}{{ partial "md.html" . }}{{ end }}

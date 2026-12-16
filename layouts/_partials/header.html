@@ -1,27 +1,36 @@
 {{- /* Fejléc. Jobbra fent, minden oldalon ugyanott, a másik nyelv a menüpontok méretében, kiírva, dőlten (English / Magyar; rámutatva álló): külön áll, nem a menü része.
-     Aloldalon balra egy pici banán (a nyitóoldalra visz), jobbra a menü; telefonon a banán és a nyelv egy sorban, alattuk a menü.
+     Aloldalon balra egy rajzolt visszanyíl (a nyitóoldalra visz), jobbra a menü; telefonon a nyíl és a nyelv egy sorban, alattuk a menü.
      A nyitóoldalon csak a nyelv áll itt; a név és a menü ott az oldalon van (home.html). */ -}}
 {{- $other := "" }}
 {{- range .Translations }}{{ $other = .RelPermalink }}{{ end }}
 {{- if not $other }}{{ $other = cond (eq site.Language.Lang "en") "/" "/en/" }}{{ end }}
+{{- $lap := print "fej-" site.Language.Lang }}
 {{- $masik := cond (eq site.Language.Lang "en") "hu" "en" }}
 <header class="site-header">
   <div class="wrap fejsor">
     {{- if not .IsHome }}
-    {{- /* a név helyén egy pici banán (a kiadó logója); a név a felolvasóknak szól */}}
-    <a class="site-name banan-jel" href="{{ "/" | relLangURL }}">
-      {{- with resources.Get "images/agencia/banan-szines.png" }}{{ with .Resize "x112 png" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}{{ end -}}
+    {{- /* a név helyén egy rajzolt visszanyíl, a nyitóoldalra visz; a név a felolvasóknak szól */}}
+    <a class="site-name vissza" href="{{ "/" | relLangURL }}">{{ partial "rajz.html" (dict "n" "nyil1" "lap" $lap) }}
       <span class="visually-hidden">{{ site.Title }}</span></a>
     <nav class="site-nav" aria-label="{{ T "mainMenu" }}">
       <ul>
         {{- $page := . }}
+        {{- /* összevissza menüsor: szavanként más magasság, dőlés és köz, fehér betűkkel; a méret a fontosságot követi (Zene, Linkek, Szöveg, CV, Kép); mozdulatlan; a szavak közt mindenhol egy kis firka vagy tollpötty áll, hogy ne folyjanak egybe */}}
+        {{- $ossze := slice
+          (dict "dy" ".55rem" "r" "-13deg" "s" "1.2" "g" "0rem" "f" "pont2" "fw" .72 "fy" ".35rem" "c" "rozsa")
+          (dict "dy" ".25rem" "r" "-5deg" "s" "1.8" "g" ".1rem" "f" "pikkely3" "fw" 2.1 "fy" "-.5rem")
+          (dict "dy" "1.05rem" "r" "9deg" "s" ".95" "g" "-.1rem" "f" "pont5" "fw" .8 "fy" "-.1rem" "c" "kek")
+          (dict "dy" ".75rem" "r" "7deg" "s" "1.3" "g" ".1rem" "f" "csok" "fw" 1.4 "fy" "-.7rem")
+          (dict "dy" ".7rem" "r" "-6deg" "s" "1.55" "g" "-.3rem") }}
         {{- range $i, $m := site.Menus.main }}
         {{- $active := or ($page.IsMenuCurrent "main" $m) ($page.HasMenuCurrent "main" $m) }}
-        <li><a href="{{ $m.URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ $m.Name }}</a></li>
+        {{- $o := index $ossze (mod $i (len $ossze)) }}
+        <li style="{{ printf "--dy:%s;--r:%s;--s:%s;--g:%s" $o.dy $o.r $o.s $o.g | safeCSS }}"><a href="{{ $m.URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ partial "kezi.html" (dict "t" $m.Name "v" "n" "lap" $lap) }}{{ if $active }}{{ partial "rajz.html" (dict "n" (cond (lt (len $m.Name) 4) "o1" (cond (modBool $i 2) "o4" "o3")) "class" "karika" "nyujt" true "lap" $lap) }}{{ else }}{{ partial "rajz.html" (dict "n" "al2" "class" "alahuz" "nyujt" true "lap" $lap) }}{{ end }}</a>
+          {{- if lt (add $i 1) (len site.Menus.main) }}{{ with $o.f }}{{ partial "rajz.html" (dict "n" . "lap" $lap "class" (print "kozte " ($o.c | default "")) "style" (printf "width:%vrem;--fy:%s" $o.fw $o.fy)) }}{{ end }}{{ end }}</li>
         {{- end }}
       </ul>
     </nav>
     {{- end }}
-    <a class="nyelv" href="{{ $other }}" hreflang="{{ $masik }}" lang="{{ $masik }}" data-t="{{ T "otherLang" }}">{{ T "otherLang" }}</a>
+    <a class="nyelv" href="{{ $other }}" hreflang="{{ $masik }}" lang="{{ $masik }}">{{ partial "rajz.html" (dict "n" (cond (eq site.Language.Lang "en") "ny-en" "ny-hun") "lap" (cond .IsHome "" $lap)) }}<span class="visually-hidden">{{ T "otherLang" }}</span></a>
   </div>
 </header>

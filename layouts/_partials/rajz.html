@@ -1,0 +1,16 @@
+{{- /* Egy kézzel rajzolt jel vagy leírt szó (assets/iras/<név>.<tinta>.png) díszítésként (a felolvasók átugorják).
+     A PNG csak a tinta sűrűsége (átlátszóság), a toll és a filc valódi nyomával; a színt a CSS adja. Tinta: k = kék toll, v = világoskék toll, p = piros toll, f = fekete filc, s = halvány szürke filc.
+     A --w/--h a rajz saját mérete: az egy lapról való szavak így egymáshoz képest is akkorák, amekkorára le lettek írva (main.css, .iras).
+     Letöltési méret: assets/iras/meretek.json (a legnagyobb megjelenés 2–2,5-szerese); csak az van benne, amelyik így kisebb fájl, a többi eredeti méretben megy.
+     "lap": ha a rajz egy közös lapon is rajta van (lap.html), onnan jön, nem külön fájlból.
+     Bemenet: dict "n" (fájlnév), "class", "style", "lap". */ -}}
+{{- $n := .n }}{{ $w := 0 }}{{ $h := 0 }}{{ $r := slice -}}
+{{- $sapka := 0 }}{{ with resources.Get "iras/meretek.json" }}{{ $sapka = int (index (. | transform.Unmarshal) $n | default 0) }}{{ end -}}
+{{- $lap := dict "h" dict }}{{ with .lap }}{{ $lap = partialCached "lap.html" . . }}{{ end -}}
+{{- range $t := slice "s" "k" "p" "v" "f" }}{{ with resources.Get (printf "iras/%s.%s.png" $n $t) }}{{ $w = .Width }}{{ $h = .Height -}}
+  {{- $m := "" }}{{ with index $lap.h (printf "%s.%s" $n $t) }}{{ $m = printf "--m:url(%s);%s" $lap.u . }}{{ end -}}
+  {{- if not $m }}{{ $m = printf "--m:url(%s)" (.Process (cond (and (gt $sapka 0) (lt $sapka .Width)) (printf "resize %dx webp q82" $sapka) "webp q82")).RelPermalink }}{{ end -}}
+  {{- $r = $r | append (dict "t" $t "m" $m) }}{{ end }}{{ end -}}
+{{- if not $r }}{{ errorf "nincs ilyen rajz: %s" $n }}{{ end -}}
+<span class="rajz{{ with .class }} {{ . }}{{ end }}" style="{{ printf "--w:%d;--h:%d;%s" $w $h (.style | default "") | safeCSS }}" aria-hidden="true">{{ range $r }}<i class="{{ .t }}" style="{{ .m | safeCSS }}"></i>{{ end }}</span>
+{{- /**/ -}}

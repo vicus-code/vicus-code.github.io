@@ -4,14 +4,19 @@
   <div class="wrap">
     {{- /* négyzetes képgombok: széles képernyőn hármasával, telefonon kettesével; alattuk csak a név (évek, technika nélkül) */}}
     <div class="gallery work-grid">
-      {{- range .Pages.ByDate.Reverse }}
+      {{- range $i, $p := .Pages.ByDate.Reverse }}
       {{- $first := index (.Params.kepek | default (slice dict)) 0 }}
       {{- /* a négyzetes kivágás helye képenként állítható (borito_pozicio, pl. "50% 0%" = a kép teteje) */}}
       {{- $poz := .Params.borito_pozicio | default "" }}
       <a class="card" href="{{ .RelPermalink }}">
-        {{- with (.Params.borito | default $first.kep) }}{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 400 700 1000) "sizes" "(min-width: 74rem) 22rem, (min-width: 40rem) 30vw, 46vw" "style" (cond (ne $poz "") (printf "object-position: %s" $poz) "")) }}{{ end }}
+        <div class="keretes">{{ with (.Params.borito | default $first.kep) }}{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 400 700 1000) "sizes" "(min-width: 74rem) 22rem, (min-width: 40rem) 30vw, 46vw" "style" (cond (ne $poz "") (printf "object-position: %s" $poz) "")) }}{{ end }}{{ partial "keret.html" (dict "i" (add $i 1)) }}</div>
         {{- $cim := partial "md.html" (partial "loc.html" (dict "m" .Params "k" "title")) }}
-        <h3 class="dolt" data-t="{{ $cim | plainify | htmlUnescape }}"><span>{{ if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}{{ $cim }}</span></h3>
+        {{- $kezi := partial "kezi.html" (dict "t" (partial "loc.html" (dict "m" .Params "k" "title"))) }}
+        {{- if in $kezi "iras" }}
+        <h3>{{ if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}{{ $kezi }}</h3>
+        {{- else }}
+        <h3 class="dolt"><span>{{ if .Draft }}<span class="draft-badge">{{ T "draft" }}</span>{{ end }}{{ $cim }}</span></h3>
+        {{- end }}
       </a>
       {{- end }}
     </div>

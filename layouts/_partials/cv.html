@@ -1,11 +1,16 @@
 {{- with .Params.oneletrajz }}
 <section class="cv">
   {{- with partial "loc.html" (dict "m" $.Params "k" "oneletrajz_megjegyzes") }}<p class="meta">{{ partial "md.html" . }}</p>{{ end }}
+  {{- /* néhány szakasz mellett egy oda illő rajz: doboz a múzeumi munkánál, ugráló ember a díjaknál, tűz az aktivizmusnál */}}
+  {{- $jegyek := dict
+    "Munka" (dict "n" "doboz" "x" -19 "y" 11 "w" 8 "r" -4)
+    "Díjak, ösztöndíjak" (dict "n" "ember" "x" -13 "y" 1 "w" 7 "r" 6)
+    "Aktivizmus" (dict "n" "tuz" "x" 20 "y" -3.2 "w" 8 "mx" 14 "my" -1.5) }}
   {{- range . }}
-  <h2>{{ partial "loc.html" (dict "m" . "k" "cim") }}</h2>
+  <h2 class="jegyes">{{ with index $jegyek .cim }}{{ partial "jegy.html" . }}{{ end }}{{ partial "kezi.html" (dict "t" (partial "loc.html" (dict "m" . "k" "cim"))) }}</h2>
   <dl class="facts cv-list">
     {{- range .tetelek }}
-    <dt>{{ .evek }}</dt><dd>{{ partial "md.html" (partial "loc.html" (dict "m" . "k" "szoveg")) }}</dd>
+    <dt>{{ partial "ev.html" .evek }}</dt><dd>{{ partial "md.html" (partial "loc.html" (dict "m" . "k" "szoveg")) }}</dd>
     {{- end }}
   </dl>
   {{- end }}

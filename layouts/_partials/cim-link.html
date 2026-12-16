@@ -1,5 +1,4 @@
-{{- /* Egy tétel címe linkként (Szöveg, Koncertek, Linkek): rámutatva dőlt lesz. A dőlt betű keskenyebb, ezért egy láthatatlan,
-     álló másolat (data-t, ::before) tartja a helyét: a cím nem lesz rövidebb, és alatta semmi nem ugrik feljebb.
+{{- /* Egy tétel címe linkként (Szöveg, Koncertek, Linkek): rámutatva rajzolt aláhúzást kap (main.css, .dolt).
      Bemenet: dict "href" (ha üres, csak a cím áll ott), "html" (a kész cím) és "jel" (ha igaz, a cím végén egy kis ferde nyíl
      mutatja, hogy link: a koncertlistában, ahol nem minden sor link). A nyíl az utolsó szóval egy tördelhetetlen egységben áll,
      hogy keskeny képernyőn se kerüljön egyedül új sorba. */ -}}
@@ -9,5 +8,5 @@
   {{- with index (findRE `[^\s<>]+$` $html 1) 0 }}{{ $html = printf "%s<span class=\"nw\">%s%s</span>" (strings.TrimSuffix . $html) . $nyil }}
   {{- else }}{{ $html = printf "%s%s" $html $nyil }}{{ end }}
 {{- end }}
-{{- with .href }}<a class="dolt{{ if $.jel }} jeles{{ end }}" href="{{ . }}" data-t="{{ $.html | plainify | htmlUnescape }}"><span>{{ $html | safeHTML }}</span></a>
+{{- with .href }}<a class="dolt{{ if $.jel }} jeles{{ end }}" href="{{ . }}"><span>{{ $html | safeHTML }}</span></a>
 {{- else }}{{ .html }}{{ end -}}

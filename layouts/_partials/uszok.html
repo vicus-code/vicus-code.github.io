@@ -1,0 +1,22 @@
+{{- /* A néha beúszó firka rajzai (main.js, „Beúszó firka”): a <template> tartalma nem látszik és nem tölt be képet, amíg a szkript ki nem vesz belőle egyet. */ -}}
+<template id="uszok">
+{{- range slice (slice "pikkely1" 6.5) (slice "pikkely2" 6) (slice "pikkely3" 6.5) (slice "maci" 4) (slice "ember" 8) (slice "emberke" 5) (slice "csok" 3.4) (slice "tulipan-teli" 2.8) (slice "csillag1" 4.5) (slice "kekvirag2" 6.5) (slice "spiral" 5.5) (slice "alma" 7) }}
+{{ partial "rajz.html" (dict "n" (index . 0) "class" "uszo" "style" (printf "width:%vrem" (index . 1))) }}
+{{- end }}
+{{- /* az Ágencia Kollektíva kis sárga banánja */}}
+{{- with resources.Get "uszo/banan.png" }}
+<span class="rajz uszo banan" style="{{ printf "--w:%d;--h:%d;width:4rem" .Width .Height | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (.Process "webp q90").RelPermalink | safeCSS }}"></b></span>
+{{- end }}
+{{- /* pixeles állatok és alakok: név, egy kocka szélessége és magassága (képpont), kockák száma; a járásuk a main.js-ben */}}
+{{- range slice (slice "macska" 32 17 17) (slice "mokus" 24 17 15) (slice "vombat" 36 19 18) (slice "varju" 26 18 21) (slice "boszorkany" 26 28 10) (slice "juhasz" 24 22 15) (slice "cinke" 16 13 13) }}
+<span class="rajz uszo allat" data-faj="{{ index . 0 }}" style="{{ printf "--w:%d;--h:%d;--n:%d;width:%dpx" (index . 1) (index . 2) (index . 3) (mul (index . 1) (cond (eq (index . 0) "cinke") 3 4)) | safeCSS }}" aria-hidden="true"><b style="{{ printf "--m:url(%s)" (resources.Get (printf "uszo/%s.png" (index . 0))).RelPermalink | safeCSS }}"></b></span>
+{{- end }}
+<svg class="szallo hang" viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v3h-1v-1h-2v5h-1v1h-2v-3h2z"/></svg><i class="szallo szikra" aria-hidden="true"></i><b class="szallo orditas" aria-hidden="true"><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i></b>
+{{- /* a kukkoló: pixeles gyíkember, fejjel lefelé lóg be a képernyő tetején (main.js); kattintásra füstpamacsban tűnik el */}}
+{{- $gyik := resources.Get "uszo/kukkolo/gyik.png" }}{{ $puff := resources.Get "uszo/kukkolo/puff.png" }}
+<div class="kukkolo" aria-hidden="true">
+  <div class="kuk-test" style="{{ printf "--m:url(%s)" $gyik.RelPermalink | safeCSS }}"><i class="kuk-szem"></i><i class="kuk-szem"></i></div>
+<svg class="kuk-szo" viewBox="0 -1 40 8" shape-rendering="crispEdges"><path d="M0 0h6v1h1v4h-1v-4h-2v4h-1v-4h-2v4h-1z"/><path d="M9 1h6v1h1v4h-1v-4h-2v4h-1v-4h-2v4h-1z"/><path d="M18 0h6v1h1v4h-1v-4h-2v4h-1v-4h-2v4h-1z"/><path d="M27 3h2v2h-2z"/><path d="M32 4h2v2h-2z"/><path d="M37 3h2v2h-2z"/></svg>
+  <b class="kuk-puff" style="{{ printf "--m:url(%s)" $puff.RelPermalink | safeCSS }}"></b>
+</div>
+</template>

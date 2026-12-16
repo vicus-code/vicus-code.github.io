@@ -6,12 +6,14 @@
 <body class="kind-{{ .Kind }} section-{{ .Section | default "home" }}">
   <a class="skip" href="#tartalom">{{ T "skip" }}</a>
   {{ partial "header.html" . }}
+  {{ partial "firkak.html" . }}
   <main id="tartalom">
     {{- block "main" . }}{{ end }}
   </main>
+  {{ partial "uszok.html" . }}
   {{- partial "check.html" . }}
   {{- with resources.Get "js/main.js" | minify | fingerprint }}
-  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer{{ with resources.Get "kurzor/atvaltozas.png" }} data-kez="{{ (.Process "webp q75").RelPermalink }}"{{ end }}></script>
   {{- end }}
 </body>
 </html>

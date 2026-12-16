@@ -1,14 +1,15 @@
 {{ define "main" }}
 {{- /* Nyitóoldal: egy oszlop, egy betűméret, egy sorköz. Fent a név (a legvékonyabb), egy üres sor, a menüpontok egymás alatt.
-     A másik nyelv a fejlécben, jobbra fent, mint minden oldalon (header.html). A bemutatkozó mondat a képernyőolvasóknak és a keresőknek szól.
-     A data-t a rámutatáskor dőltté váló szöveg helyét foglalja le, hogy semmi ne ugorjon (main.css). */}}
+     A másik nyelv a fejlécben, jobbra fent, mint minden oldalon (header.html). A bemutatkozó mondat a képernyőolvasóknak és a keresőknek szól. */}}
 <div class="wrap nyito">
-  <h1 class="nyito-nev">{{ site.Title }}</h1>
+  <h1 class="nyito-nev">{{ partial "kezi.html" (dict "t" site.Title) }}</h1>
+  {{- /* az aláhúzás végén egy kis virág */}}
+  <div class="nyito-alahuz">{{ partial "rajz.html" (dict "n" "vonal-piros" "class" "nyito-vonal") }}{{ partial "rajz.html" (dict "n" "tulipan-teli" "class" "nyito-virag") }}</div>
   <div class="visually-hidden">{{ partial "body.html" . }}</div>
   <nav class="nyito-menu" aria-label="{{ T "mainMenu" }}">
     <ul>
-      {{- range site.Menus.main }}
-      <li><a href="{{ .URL }}" data-t="{{ .Name }}">{{ .Name }}</a></li>
+      {{- range $i, $m := site.Menus.main }}
+      <li>{{ partial "rajz.html" (dict "n" (printf "pont%d" (add $i 1)) "class" "pont") }}<a href="{{ $m.URL }}">{{ partial "kezi.html" (dict "t" $m.Name) }}{{ partial "rajz.html" (dict "n" (cond (modBool $i 2) "al1" "al2") "class" "alahuz" "nyujt" true) }}</a></li>
       {{- end }}
     </ul>
   </nav>
